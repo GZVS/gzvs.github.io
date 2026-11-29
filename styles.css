@@ -555,6 +555,15 @@ a {
   box-shadow: var(--shadow-elevated);
 }
 
+.project-card-featured {
+  grid-column: 1 / -1;
+  scroll-margin-top: 88px;
+}
+
+.project-card-featured .project-desc {
+  max-width: 66ch;
+}
+
 .project-card-top {
   display: flex;
   align-items: center;
@@ -584,6 +593,13 @@ a {
 
 .project-icon-svg {
   color: #93c5fd;
+}
+
+.project-monogram {
+  color: #93c5fd;
+  font-size: 0.84rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
 }
 
 .project-platform {
@@ -639,6 +655,11 @@ a {
 
 .project-meta-link:hover {
   color: #ffffff;
+}
+
+.project-status {
+  color: #cbd5e1;
+  font-size: 0.78rem;
 }
 
 /* Interests */
