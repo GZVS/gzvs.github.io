@@ -766,7 +766,7 @@ export function initRasterMediaCanvas(
       if (swapped) {
         ctx.save();
         ctx.globalCompositeOperation = "difference";
-        ctx.fillStyle = "rgba(107, 181, 162, 0.16)";
+        ctx.fillStyle = "rgba(158, 186, 201, 0.16)";
         ctx.fillRect(0, 0, size, size);
         ctx.restore();
       }
@@ -1156,10 +1156,10 @@ export function initPosterWall(
   registerCleanup(() => window.removeEventListener("resize", syncU));
 
   const PALETTES: Array<[string, string]> = [
-    ["#F5F0E7", "#FF5A36"],
+    ["#DDEAF0", "#FF5A36"],
     ["#2370E8", "#18B47E"],
     ["#F5B700", "#FF5A36"],
-    ["#F5F0E7", "#2370E8"],
+    ["#DDEAF0", "#2370E8"],
     ["#18B47E", "#F5B700"],
     ["#A98BF7", "#FF5A36"]
   ];

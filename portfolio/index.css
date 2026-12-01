@@ -17,11 +17,12 @@
 }
 
 :root {
-  --sodium: #F5F0E7;
-  --ink: #142320;
+  --sodium: #DDEAF0;
+  --ink: #162D3F;
   --paper: #FFFFFF;
   --blue: #2370E8;
-  --pink: #6BB5A2;
+  --pink: #9EBAC9;
+  --accent: #3B6279;
   --green: #2BA676;
   --lavender: #A98BF7;
   --coral: #FF5A5A;
@@ -511,8 +512,8 @@ html:not(.motion-on) .u-anim:focus-visible::after {
   justify-content: center;
   height: 48px;
   padding: 0 20px;
-  background-color: var(--ink);
-  color: var(--sodium);
+  background-color: var(--accent);
+  color: var(--paper);
   font-weight: 600;
   overflow: hidden;
   border: 0;
@@ -534,7 +535,7 @@ html:not(.motion-on) .u-anim:focus-visible::after {
   content: "";
   position: absolute;
   inset: 0;
-  background-color: var(--blue);
+  background-color: color-mix(in srgb, var(--accent) 80%, var(--ink));
   transform: scaleX(0);
   transform-origin: left center;
   z-index: 0;
@@ -956,6 +957,7 @@ html:not(.motion-on) .btn-primary:not([aria-disabled="true"]):hover::before {
 }
 
 .about-links-row {
+  color: var(--accent);
   margin-top: var(--s5);
   padding-top: var(--s4);
   border-top: var(--rule);

@@ -36,9 +36,9 @@ export interface RouteHelpers {
 const BADGE_PALETTE = [
   { id: "0", name: "ink", hex: DATA.tokens.ink },
   { id: "1", name: "paper", hex: DATA.tokens.paper },
-  { id: "2", name: "ivory", hex: DATA.tokens.sodium },
+  { id: "2", name: "mist blue", hex: DATA.tokens.sodium },
   { id: "3", name: "blue", hex: DATA.tokens.blue },
-  { id: "4", name: "jade", hex: DATA.tokens.pink },
+  { id: "4", name: "dusty blue", hex: DATA.tokens.pink },
   { id: "5", name: "green", hex: DATA.tokens.green },
   { id: "6", name: "lavender", hex: DATA.tokens.lavender },
   { id: "7", name: "coral", hex: DATA.tokens.coral },
