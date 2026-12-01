@@ -72,11 +72,11 @@ export interface InterestItem {
 
 export const DATA = {
   tokens: {
-    sodium: "#F3ACF0",
-    ink: "#0A0A0A",
+    sodium: "#F5F0E7",
+    ink: "#142320",
     paper: "#FFFFFF",
     blue: "#2370E8",
-    pink: "#D873B3",
+    pink: "#6BB5A2",
     green: "#2BA676",
     lavender: "#A98BF7",
     coral: "#FF5A5A",
@@ -197,11 +197,11 @@ export const DATA = {
     {
       id: "erp",
       label: "ERP & Cloud",
-      band: "#F3ACF0",
-      colA: "#F3ACF0",
+      band: "#F5F0E7",
+      colA: "#F5F0E7",
       colB: "#FF5A36",
-      chipBg: "#D873B3",
-      chipFg: "#0A0A0A",
+      chipBg: "#6BB5A2",
+      chipFg: "#142320",
       weaveType: "plus",
       desc: "Dynamics 365 F&O, X++, Azure, Synapse, PowerPlatform, Logic Apps, OData and REST API.",
       targetRoute: "#/stack?domain=erp"
@@ -213,7 +213,7 @@ export const DATA = {
       colA: "#18B47E",
       colB: "#2370E8",
       chipBg: "#2BA676",
-      chipFg: "#0A0A0A",
+      chipFg: "#142320",
       weaveType: "cross",
       desc: "C#, .NET, ASP.NET Core, Windows Forms, Blazor, SQL, Python, Java, Spring Boot and Web.",
       targetRoute: "#/stack?domain=lang"
@@ -225,7 +225,7 @@ export const DATA = {
       colA: "#F5B700",
       colB: "#FF5A36",
       chipBg: "#F5B700",
-      chipFg: "#0A0A0A",
+      chipFg: "#142320",
       weaveType: "basket",
       desc: "MCP (Model Context Protocol), Copilot Agents, Claude Code, Codex, Antigravity and Visual Studio.",
       targetRoute: "#/stack?domain=ai"
@@ -237,7 +237,7 @@ export const DATA = {
       colA: "#A98BF7",
       colB: "#2370E8",
       chipBg: "#A98BF7",
-      chipFg: "#0A0A0A",
+      chipFg: "#142320",
       weaveType: "tartan",
       desc: "Independent native macOS, Windows desktop and Chrome security & media applications.",
       targetRoute: "#/projects"
@@ -260,7 +260,7 @@ export const DATA = {
         "Compares outputs against an approved baseline and exports redacted reports"
       ],
       monogram: "NT",
-      pal: ["#F5B700", "#0A0A0A", "#2370E8", "#FFFFFF"],
+      pal: ["#F5B700", "#142320", "#2370E8", "#FFFFFF"],
       links: []
     },
     {
@@ -278,7 +278,7 @@ export const DATA = {
         "Exports shareable PDF reports and structured Markdown release notes"
       ],
       iconSrc: "/assets/gitloom-icon.png",
-      pal: ["#A98BF7", "#2370E8", "#0A0A0A", "#FFFFFF"],
+      pal: ["#A98BF7", "#2370E8", "#142320", "#FFFFFF"],
       links: [
         { label: "View on GitHub", href: "https://github.com/GZVS/GitLoom", external: true },
         { label: "Screenshots", href: "https://github.com/GZVS/GitLoom#screenshots", external: true }
@@ -299,7 +299,7 @@ export const DATA = {
         "Published directly on the Chrome Web Store with transparent privacy documentation"
       ],
       iconSrc: "/spartan-shield/icon.png",
-      pal: ["#D873B3", "#2370E8", "#0A0A0A", "#FFFFFF"],
+      pal: ["#6BB5A2", "#2370E8", "#142320", "#FFFFFF"],
       links: [
         {
           label: "Chrome Web Store",
@@ -328,7 +328,7 @@ export const DATA = {
         "Published on the Chrome Web Store with dedicated privacy notice"
       ],
       iconSrc: "/crimson-pulse/icon.png",
-      pal: ["#FF5A5A", "#0A0A0A", "#F3ACF0", "#FFFFFF"],
+      pal: ["#FF5A5A", "#142320", "#F5F0E7", "#FFFFFF"],
       links: [
         {
           label: "Chrome Web Store",
@@ -357,7 +357,7 @@ export const DATA = {
         "Distributed via the Microsoft Store"
       ],
       monogram: "EM",
-      pal: ["#2BA676", "#2370E8", "#0A0A0A", "#FFFFFF"],
+      pal: ["#2BA676", "#2370E8", "#142320", "#FFFFFF"],
       links: [
         {
           label: "Microsoft Store",
@@ -519,7 +519,7 @@ export const DATA = {
         "Offline-first native tooling with local file and Git repository inspection",
         "Active builds: GitLoom (open source) and NeuroTalos (LLM security testing)"
       ],
-      plan: { x: 1, y: 1, w: 18, h: 12, fill: "#A98BF7", text: "#0A0A0A", chip: "01" }
+      plan: { x: 1, y: 1, w: 18, h: 12, fill: "#A98BF7", text: "#142320", chip: "01" }
     },
     {
       id: "security-apps",
@@ -543,7 +543,7 @@ export const DATA = {
         "Native C# & .NET desktop architecture with custom skinnable interfaces",
         "Published on Microsoft Store: Edge Music Player"
       ],
-      plan: { x: 1, y: 14, w: 13, h: 9, fill: "#2BA676", text: "#0A0A0A", chip: "03" }
+      plan: { x: 1, y: 14, w: 13, h: 9, fill: "#2BA676", text: "#142320", chip: "03" }
     },
     {
       id: "ios-dev",
@@ -555,7 +555,7 @@ export const DATA = {
         "Mobile interaction craft alongside macOS desktop development",
         "Focus on fast, focused utility apps"
       ],
-      plan: { x: 15, y: 14, w: 11, h: 9, fill: "#D873B3", text: "#0A0A0A", chip: "04" }
+      plan: { x: 15, y: 14, w: 11, h: 9, fill: "#6BB5A2", text: "#142320", chip: "04" }
     },
     {
       id: "songwriting-ai",
@@ -568,15 +568,12 @@ export const DATA = {
         "Streaming catalogue released as Georgie ZaXX on Spotify"
       ],
       link: { label: "Listen to Georgie ZaXX on Spotify", href: "https://open.spotify.com/search/Georgie%20ZaXX" },
-      plan: { x: 27, y: 14, w: 12, h: 9, fill: "#F5B700", text: "#0A0A0A", chip: "05" }
+      plan: { x: 27, y: 14, w: 12, h: 9, fill: "#F5B700", text: "#142320", chip: "05" }
     }
   ] as InterestItem[],
   copy: {
     siteTitleSuffix: " — GZVS",
     homeTitle: "GZVS — Georgios Zacharidis, Senior Solutions Engineer",
-    heroH1: "Georgios Zacharidis (GZVS) — Senior Solutions Engineer specializing in Dynamics 365 F&O, Azure, Synapse, C#, SQL, Copilot Agents, MCP and native software.",
-    heroAddress: ["Georgios Zacharidis", "Senior Solutions Engineer", "Greece"],
-    heroDate: "VS · VIRTUTEM SEQUERE",
     heroCycle: [
       { desktop: "GZVS", mobile: ["GZ", "VS"], caption: "(Identity · Press to morph)" },
       { desktop: "D365", mobile: ["D3", "65"], caption: "(Dynamics 365 F&O & Cloud)" },

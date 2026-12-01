@@ -309,49 +309,7 @@ function renderHome(main: HTMLElement) {
   const c = DATA.copy;
 
   main.innerHTML = `
-    <section class="hero-sec" id="hero" data-surface="sodium">
-      <h1 class="visually-hidden">${esc(c.heroH1)}</h1>
-      <div class="grid" style="padding-inline:0;">
-        <div class="hero-top-address t-lead reveal-text">
-          ${c.heroAddress.map(l => `<div>${esc(l)}</div>`).join("")}
-        </div>
-        <div class="hero-top-date t-micro tnum">${esc(c.heroDate)}</div>
-      </div>
-
-      <figure class="hero-display-wrap">
-        <canvas class="hero-canvas" id="hero-canvas" aria-hidden="true"></canvas>
-        <div class="grid hero-sub-row" style="padding-inline:0;">
-          <figcaption class="hero-caption t-micro">
-            <span id="hero-cycle-caption">${esc(c.heroCycle[0].caption)}</span>
-            <span>Dynamics 365 F&amp;O · Azure · C# · AI Agents</span>
-          </figcaption>
-        </div>
-      </figure>
-
-      <div class="grid hero-bottom-row" style="padding-inline:0;">
-        <div class="hero-split-wrap t-lead reveal-text">
-          ${c.heroSplit
-            .map(line => {
-              const onlyR = !line.left && line.right ? " only-right" : "";
-              return `<div class="split-line${onlyR}"><span>${esc(line.left)}</span><span class="frag-right">${esc(line.right)}</span></div>`;
-            })
-            .join("")}
-        </div>
-        <div class="hero-final-wrap">
-          <div style="display:flex;flex-wrap:wrap;align-items:center;gap:16px;">
-            <a class="btn-primary t-small" href="#/projects"><span>View projects</span></a>
-            <button type="button" class="btn-text t-small u-anim" id="hero-copy-email">(${esc(DATA.meta.email)})</button>
-          </div>
-          <div style="display:flex;align-items:center;gap:16px;" class="t-micro">
-            <a class="u-anim" href="${esc(DATA.meta.linkedin)}" target="_blank" rel="noopener noreferrer">(LinkedIn ↗)</a>
-            <a class="u-anim" href="${esc(DATA.meta.github)}" target="_blank" rel="noopener noreferrer">(GitHub ↗)</a>
-            <a class="u-anim" href="${esc(DATA.meta.spotify)}" target="_blank" rel="noopener noreferrer">(Spotify ↗)</a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="sec" id="about" data-surface="sodium">
+    <section class="sec" id="about" data-surface="sodium" aria-labelledby="about-title">
       <div class="grid about-layout">
         <div class="about-portrait-col">
           <p class="t-micro" style="margin-bottom:12px;">(About · Portrait)</p>
@@ -372,8 +330,9 @@ function renderHome(main: HTMLElement) {
         </div>
 
         <div class="about-copy-col">
-          <p class="t-micro" style="margin-bottom:12px;">(Dossier)</p>
-          <h2 class="t-h2 reveal-text">${esc(c.aboutLead)}</h2>
+          <p class="t-micro about-location">${esc(DATA.meta.location)}</p>
+          <h1 class="t-h1" id="about-title">${esc(DATA.meta.fullName)}</h1>
+          <h2 class="t-h2 about-lead reveal-text">${esc(c.aboutLead)}</h2>
           <div class="about-paras">
             <p class="t-body reveal-text">${esc(c.aboutP1)}</p>
             <p class="t-body reveal-text">${esc(c.aboutP2)}</p>
@@ -382,6 +341,38 @@ function renderHome(main: HTMLElement) {
             <a class="btn-text u-anim" href="#/stack">(Browse 31 technologies)</a>
             <a class="btn-text u-anim" href="#/studies">(View degrees &amp; certifications)</a>
             <a class="btn-text u-anim" href="#/interests">(Interests &amp; Georgie ZaXX)</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="hero-sec" id="hero" data-surface="sodium" aria-label="Animated GZVS logo">
+      <figure class="hero-display-wrap">
+        <canvas class="hero-canvas" id="hero-canvas" aria-hidden="true"></canvas>
+        <figcaption class="hero-caption hero-sub-row t-micro">
+          <span id="hero-cycle-caption">${esc(c.heroCycle[0].caption)}</span>
+          <span>Dynamics 365 F&amp;O · Azure · C# · AI Agents</span>
+        </figcaption>
+      </figure>
+
+      <div class="grid hero-bottom-row" style="padding-inline:0;">
+        <div class="hero-split-wrap t-lead reveal-text">
+          ${c.heroSplit
+            .map(line => {
+              const onlyR = !line.left && line.right ? " only-right" : "";
+              return `<div class="split-line${onlyR}"><span>${esc(line.left)}</span><span class="frag-right">${esc(line.right)}</span></div>`;
+            })
+            .join("")}
+        </div>
+        <div class="hero-final-wrap">
+          <div style="display:flex;flex-wrap:wrap;align-items:center;gap:16px;">
+            <a class="btn-primary t-small" href="#/projects"><span>View projects</span></a>
+            <button type="button" class="btn-text t-small u-anim" id="hero-copy-email">(${esc(DATA.meta.email)})</button>
+          </div>
+          <div style="display:flex;align-items:center;gap:16px;" class="t-micro">
+            <a class="u-anim" href="${esc(DATA.meta.linkedin)}" target="_blank" rel="noopener noreferrer">(LinkedIn ↗)</a>
+            <a class="u-anim" href="${esc(DATA.meta.github)}" target="_blank" rel="noopener noreferrer">(GitHub ↗)</a>
+            <a class="u-anim" href="${esc(DATA.meta.spotify)}" target="_blank" rel="noopener noreferrer">(Spotify ↗)</a>
           </div>
         </div>
       </div>

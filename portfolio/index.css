@@ -17,11 +17,11 @@
 }
 
 :root {
-  --sodium: #F3ACF0;
-  --ink: #0A0A0A;
+  --sodium: #F5F0E7;
+  --ink: #142320;
   --paper: #FFFFFF;
   --blue: #2370E8;
-  --pink: #D873B3;
+  --pink: #6BB5A2;
   --green: #2BA676;
   --lavender: #A98BF7;
   --coral: #FF5A5A;
@@ -785,50 +785,9 @@ html:not(.motion-on) .btn-primary:not([aria-disabled="true"]):hover::before {
   transition: opacity 240ms steps(4), transform 240ms steps(4);
 }
 
-/* L1 Hero */
+/* Animated GZVS logo and project links */
 .hero-sec {
-  padding-inline: var(--margin);
-  padding-top: var(--s4);
-  padding-bottom: var(--s6);
-}
-
-@media (min-width: 1024px) {
-  .hero-sec {
-    min-height: calc(100svh - var(--header-h));
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-  }
-}
-
-.hero-top-address {
-  grid-column: 1 / 4;
-}
-
-.hero-top-date {
-  grid-column: 4 / 5;
-  justify-self: end;
-  align-self: start;
-  text-align: right;
-}
-
-@media (max-width: 767px) {
-  .hero-top-address { grid-column: 1 / 5; margin-bottom: var(--s3); }
-  .hero-top-date { grid-column: 1 / 5; justify-self: start; text-align: left; }
-}
-
-@media (min-width: 768px) {
-  .hero-top-address { grid-column: 1 / 5; }
-  .hero-top-date { grid-column: 6 / 9; }
-}
-
-@media (min-width: 1024px) {
-  .hero-top-address { grid-column: 1 / 6; }
-  .hero-top-date { grid-column: 9 / 13; }
-}
-
-.hero-display-wrap {
-  margin-top: var(--s6);
+  padding: var(--s4) var(--margin) var(--s6);
 }
 
 .hero-canvas {
@@ -938,9 +897,21 @@ html:not(.motion-on) .btn-primary:not([aria-disabled="true"]):hover::before {
   }
 }
 
-/* L2 About + Interactive Portrait */
+/* Portrait and introduction */
+#about {
+  padding-block: clamp(2rem, 4vw, 4rem) var(--s4);
+}
+
+.about-location {
+  margin-bottom: var(--s2);
+}
+
+.about-lead {
+  margin-top: var(--s3);
+}
+
 .about-layout {
-  row-gap: var(--s6);
+  row-gap: var(--s5);
   align-items: start;
 }
 
