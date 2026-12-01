@@ -130,7 +130,7 @@ export const motion = (() => {
 export function layoutGlyphLines(lines: string[], gapRows = 2, useBold = false) {
   const set = useBold ? DATA.glyphsBold : DATA.glyphs;
   let maxCols = 0;
-  const cells: Array<{ x: number; y: number }> = [];
+  const cells: Array<{ x: number; y: number; glyph: string }> = [];
   let rowOffset = 0;
   for (let l = 0; l < lines.length; l++) {
     const str = lines[l].toUpperCase();
@@ -142,7 +142,7 @@ export function layoutGlyphLines(lines: string[], gapRows = 2, useBold = false) 
       for (let r = 0; r < 9; r++) {
         for (let c = 0; c < w; c++) {
           if (g[r][c] === "#") {
-            cells.push({ x: colOffset + c, y: rowOffset + r });
+            cells.push({ x: colOffset + c, y: rowOffset + r, glyph: ch });
           }
         }
       }
@@ -280,9 +280,10 @@ export function initHeroCanvas(
     vy: number;
     delay: number;
     color: string;
-    sparkle: boolean;
+    sparkleColor?: string;
   }
 
+  const azureBlue = "#0078D4";
   let cssW = 0;
   let cssH = 0;
   let dpr = 1;
@@ -308,7 +309,11 @@ export function initHeroCanvas(
     return {
       totalCols,
       totalRows,
-      cells: layout.cells.map(c => ({ x: c.x + padX, y: c.y }))
+      cells: layout.cells.map(c => ({
+        x: c.x + padX,
+        y: c.y,
+        color: idx === 0 && c.glyph === "Z" ? azureBlue : DATA.tokens.ink
+      }))
     };
   }
 
@@ -344,8 +349,7 @@ export function initHeroCanvas(
           vx: 0,
           vy: 0,
           delay: assembleFromRandom ? rng() * 380 : 0,
-          color: DATA.tokens.ink,
-          sparkle: false
+          color: tc.color
         });
       }
       isAssembling = assembleFromRandom;
@@ -355,7 +359,7 @@ export function initHeroCanvas(
       for (let i = 0; i < count; i++) {
         const src = oldParticles[i % oldParticles.length];
         const dst = targetCells[i % targetCells.length];
-        const isSparkle = rng() < 0.14;
+        const isSparkle = dst.color === DATA.tokens.ink && rng() < 0.14;
         newParticles.push({
           sx: src.x,
           sy: src.y,
@@ -366,8 +370,8 @@ export function initHeroCanvas(
           vx: 0,
           vy: 0,
           delay: (dst.x / t.totalCols) * 280,
-          color: isSparkle ? TRACK_COLORS[Math.floor(rng() * 4)] : DATA.tokens.ink,
-          sparkle: isSparkle
+          color: dst.color,
+          sparkleColor: isSparkle ? TRACK_COLORS[Math.floor(rng() * 4)] : undefined
         });
       }
       isAssembling = false;
@@ -378,25 +382,24 @@ export function initHeroCanvas(
     captionEl.textContent = DATA.copy.heroCycle[idx].caption;
   }
 
-  function drawStatic() {
+  function drawStatic(idx = 0) {
     sizeCanvas();
     if (cssW <= 0) return;
-    const t = getTargetLayout(0);
+    const t = getTargetLayout(idx);
     const cellW = cssW / t.totalCols;
     const cellH = Math.min(cssH / t.totalRows, cellW / 1.2);
     const oy = Math.max(0, (cssH - cellH * t.totalRows) / 2);
     ctx!.fillStyle = DATA.tokens.sodium;
     ctx!.fillRect(0, 0, cssW, cssH);
-    ctx!.fillStyle = DATA.tokens.ink;
-    for (let i = 0; i < t.cells.length; i++) {
-      const c = t.cells[i];
+    for (const c of t.cells) {
+      ctx!.fillStyle = c.color;
       const x0 = Math.round(c.x * cellW * dpr) / dpr;
       const y0 = Math.round((oy + c.y * cellH) * dpr) / dpr;
       const x1 = Math.round((c.x + 1) * cellW * dpr) / dpr;
       const y1 = Math.round((oy + (c.y + 1) * cellH) * dpr) / dpr;
       ctx!.fillRect(x0, y0, x1 - x0, y1 - y0);
     }
-    captionEl.textContent = DATA.copy.heroCycle[0].caption;
+    captionEl.textContent = DATA.copy.heroCycle[idx].caption;
   }
 
   function step(now: number) {
@@ -422,7 +425,6 @@ export function initHeroCanvas(
     ctx!.fillRect(0, 0, cssW, cssH);
 
     const buckets = new Map<string, Particle[]>();
-    buckets.set(DATA.tokens.ink, []);
     let allSettled = pointerX < -5000;
 
     for (let i = 0; i < particles.length; i++) {
@@ -459,38 +461,39 @@ export function initHeroCanvas(
         p.y = baseY + (p.y - baseY) + p.vy;
       }
 
-      const col = p.sparkle && elapsed < 400 ? p.color : DATA.tokens.ink;
+      const col = elapsed < 400 ? p.sparkleColor ?? p.color : p.color;
       if (!buckets.has(col)) buckets.set(col, []);
       buckets.get(col)!.push(p);
     }
 
     if (allSettled && elapsed >= 400) {
-      ctx!.fillStyle = DATA.tokens.ink;
-      const rowMap = new Map<number, number[]>();
-      for (let i = 0; i < particles.length; i++) {
-        const p = particles[i];
-        if (!rowMap.has(p.ty)) rowMap.set(p.ty, []);
-        rowMap.get(p.ty)!.push(p.tx);
-      }
-      rowMap.forEach((xs, y) => {
-        xs.sort((a, b) => a - b);
-        let start = xs[0];
-        let prev = xs[0];
-        const y0 = Math.round((oy + y * cellH) * dpr) / dpr;
-        const y1 = Math.round((oy + (y + 1) * cellH) * dpr) / dpr;
-        for (let k = 1; k <= xs.length; k++) {
-          if (k < xs.length && (xs[k] === prev + 1 || xs[k] === prev)) {
-            prev = xs[k];
-          } else {
-            const x0 = Math.round(start * cellW * dpr) / dpr;
-            const x1 = Math.round((prev + 1) * cellW * dpr) / dpr;
-            ctx!.fillRect(x0, y0, x1 - x0, y1 - y0);
-            if (k < xs.length) {
-              start = xs[k];
+      buckets.forEach((list, color) => {
+        ctx!.fillStyle = color;
+        const rowMap = new Map<number, number[]>();
+        for (const p of list) {
+          if (!rowMap.has(p.ty)) rowMap.set(p.ty, []);
+          rowMap.get(p.ty)!.push(p.tx);
+        }
+        rowMap.forEach((xs, y) => {
+          xs.sort((a, b) => a - b);
+          let start = xs[0];
+          let prev = xs[0];
+          const y0 = Math.round((oy + y * cellH) * dpr) / dpr;
+          const y1 = Math.round((oy + (y + 1) * cellH) * dpr) / dpr;
+          for (let k = 1; k <= xs.length; k++) {
+            if (k < xs.length && (xs[k] === prev + 1 || xs[k] === prev)) {
               prev = xs[k];
+            } else {
+              const x0 = Math.round(start * cellW * dpr) / dpr;
+              const x1 = Math.round((prev + 1) * cellW * dpr) / dpr;
+              ctx!.fillRect(x0, y0, x1 - x0, y1 - y0);
+              if (k < xs.length) {
+                start = xs[k];
+                prev = xs[k];
+              }
             }
           }
-        }
+        });
       });
     } else {
       buckets.forEach((list, col) => {
@@ -549,17 +552,7 @@ export function initHeroCanvas(
   canvas.addEventListener("click", () => {
     cycleIdx = (cycleIdx + 1) % DATA.copy.heroCycle.length;
     if (!getMotionOn()) {
-      const t = getTargetLayout(cycleIdx);
-      const cellW = cssW / t.totalCols;
-      const cellH = Math.min(cssH / t.totalRows, cellW / 1.2);
-      const oy = Math.max(0, (cssH - cellH * t.totalRows) / 2);
-      ctx.fillStyle = DATA.tokens.sodium;
-      ctx.fillRect(0, 0, cssW, cssH);
-      ctx.fillStyle = DATA.tokens.ink;
-      for (const c of t.cells) {
-        ctx.fillRect(c.x * cellW, oy + c.y * cellH, cellW, cellH);
-      }
-      captionEl.textContent = DATA.copy.heroCycle[cycleIdx].caption;
+      drawStatic(cycleIdx);
       return;
     }
     buildParticlesForTarget(cycleIdx, false);
