@@ -1,0 +1,340 @@
+/* Midnight Glass homepage */
+body:has(.midnight-showcase) .site-header[data-surface="ink"] {
+  background-color: #111f32ed;
+  border-bottom: 1px solid #8cd4f23d;
+  backdrop-filter: blur(20px);
+}
+
+.midnight-showcase {
+  --midnight-text: #eef6fd;
+  --midnight-muted: #bacfdf;
+  --midnight-cyan: #bde9fa;
+  --focus: var(--midnight-cyan);
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  color: var(--midnight-text);
+  background:
+    radial-gradient(ellipse at 14% 12%, #286b9c, transparent 56%),
+    radial-gradient(ellipse at 94% 84%, #15526d, transparent 54%),
+    linear-gradient(135deg, #10263d, #0d192b 63%, #122840);
+  font-family: system-ui, sans-serif;
+}
+
+.midnight-showcase::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  width: 102%;
+  height: 50%;
+  border-radius: 49%;
+  left: -29%;
+  top: -5%;
+  transform: rotate(-24deg);
+  background: linear-gradient(146deg, transparent 30%, #58c9f649 66%, #92e8f91a 78%, transparent);
+  box-shadow: 0 12px 50px #44d7fe20, inset 0 -2px 5px #6bd4f431;
+}
+
+.midnight-layout {
+  display: grid;
+  grid-template-columns: minmax(144px, .58fr) minmax(0, 2.26fr) minmax(190px, 1fr);
+  gap: clamp(14px, 2vw, 28px);
+  width: min(100%, 1390px);
+  min-height: min(700px, calc(100svh - var(--header-h)));
+  margin-inline: auto;
+  padding: clamp(26px, 5vw, 72px) clamp(18px, 4vw, 56px);
+  align-content: center;
+}
+
+.midnight-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+  padding: 22px 10px 15px;
+  border: 1px solid #8cd4f272;
+  border-radius: 31px;
+  background: linear-gradient(145deg, #85d6f52f, transparent 48%), #162d48b0;
+  box-shadow: inset 0 1px #daf5ff65, 0 18px 45px #060d1a5e;
+  backdrop-filter: blur(24px) saturate(150%);
+}
+
+.midnight-brand {
+  width: min(86%, 95px);
+  margin: 4px auto;
+}
+
+.midnight-brand svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.midnight-picker {
+  display: grid;
+  gap: 4px;
+}
+
+.midnight-picker button {
+  min-height: 44px;
+  padding: 7px 10px;
+  border: 1px solid transparent;
+  border-radius: 17px;
+  text-align: left;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 650;
+}
+
+.midnight-picker button[aria-pressed="true"] {
+  border-color: #abdef16b;
+  background: #5d9cbd38;
+  box-shadow: inset 0 1px #ffffff30;
+}
+
+.midnight-picker button:hover {
+  background: #5d9cbd52;
+}
+
+.midnight-github,
+.midnight-contact {
+  display: inline-flex;
+  gap: 5px;
+  align-items: center;
+  min-height: 44px;
+  color: var(--midnight-cyan);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.midnight-github {
+  align-self: flex-start;
+  margin: auto 8px 0;
+}
+
+.midnight-project {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+  padding: clamp(16px, 2.2vw, 30px);
+  border: 1px solid #58748b;
+  border-radius: 28px;
+  background: #121e30;
+  box-shadow: 0 18px 40px #060e1861;
+}
+
+.midnight-project-tag {
+  color: #9de4fb;
+  font-size: 14px;
+  font-weight: 650;
+}
+
+.midnight-project h2 {
+  margin-block: 8px 10px;
+  font-size: clamp(37px, 5.2vw, 74px);
+  font-weight: 660;
+  letter-spacing: -.055em;
+  line-height: 1.01;
+}
+
+.midnight-project-summary {
+  max-width: 55ch;
+  min-height: 3em;
+  color: var(--midnight-muted);
+  font-size: clamp(15px, 1.25vw, 18px);
+}
+
+.midnight-project-preview {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  aspect-ratio: 1.93;
+  min-height: 136px;
+  overflow: hidden;
+  margin-block: 15px 20px;
+  border: 1px solid #536d84;
+  border-radius: 17px;
+  background: #1a2c44;
+}
+
+.midnight-project-preview > img {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  object-fit: cover;
+}
+
+.midnight-project-emblem {
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  padding: 16px;
+  color: var(--midnight-muted);
+  font-size: 14px;
+  text-align: center;
+}
+
+.midnight-project-emblem span {
+  display: grid;
+  place-items: center;
+  width: 68px;
+  height: 68px;
+  border: 1px solid #87b9da;
+  border-radius: 19px;
+  background: #28547a;
+  box-shadow: inset 0 1px #d2f2ff78;
+  color: var(--midnight-text);
+  font-size: 29px;
+  font-weight: 650;
+}
+
+.midnight-project-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  margin-top: auto;
+  padding: 8px 17px;
+  border: 1px solid #d5f3ff;
+  border-radius: 999px;
+  background: var(--midnight-cyan);
+  box-shadow: inset 0 1px #fff, 0 6px 16px #0a162b70;
+  color: #153247;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.midnight-project-link:hover {
+  background: #e0f5fc;
+}
+
+.midnight-profile {
+  align-self: start;
+  min-width: 0;
+  padding: clamp(13px, 1.4vw, 19px);
+  border: 1px solid #5e7c92;
+  border-radius: 23px;
+  background: #182b40;
+  box-shadow: 0 12px 30px #040c163f;
+}
+
+.midnight-portrait {
+  overflow: hidden;
+  border: 1px solid #638397;
+  border-radius: 12px;
+  background: #25394c;
+}
+
+.midnight-portrait .portrait-canvas {
+  border: 0;
+}
+
+.midnight-profile h1 {
+  margin-top: 13px;
+  font-size: clamp(23px, 2.6vw, 36px);
+  font-weight: 650;
+  letter-spacing: -.04em;
+  line-height: 1.03;
+}
+
+.midnight-profile p {
+  margin-top: 7px;
+  font-size: 14px;
+}
+
+.midnight-profile-specialty,
+.midnight-effects {
+  color: var(--midnight-muted);
+}
+
+.midnight-contact {
+  margin-top: 2px;
+}
+
+.midnight-effects {
+  border-top: 1px solid #63839770;
+  font-size: 13px;
+}
+
+.midnight-effects summary {
+  display: list-item;
+  padding-block: 10px 2px;
+  cursor: pointer;
+}
+
+.midnight-effects .scrubber-input {
+  accent-color: var(--midnight-cyan);
+}
+
+.midnight-effects .chip-toggle {
+  align-self: flex-start;
+}
+
+@media (max-width: 900px) {
+  .midnight-layout {
+    grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
+    min-height: 0;
+  }
+
+  .midnight-sidebar {
+    grid-column: 1 / -1;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 7px 13px;
+  }
+
+  .midnight-brand {
+    flex-shrink: 0;
+    width: 70px;
+    margin: 0;
+  }
+
+  .midnight-picker {
+    display: flex;
+    flex-wrap: wrap;
+  }
+
+  .midnight-github {
+    align-self: center;
+    margin: 0;
+  }
+}
+
+@media (max-width: 600px) {
+  .midnight-layout {
+    grid-template-columns: minmax(0, 1fr);
+    padding-block: 20px 28px;
+  }
+
+  .midnight-sidebar {
+    flex-wrap: wrap;
+    border-radius: 22px;
+  }
+
+  .midnight-picker {
+    order: 1;
+    flex: 1 0 100%;
+  }
+
+  .midnight-profile {
+    display: grid;
+    grid-template-columns: minmax(0, 125px) minmax(0, 1fr);
+    align-items: start;
+    gap: 10px 14px;
+  }
+
+  .midnight-profile h1 {
+    margin-top: 0;
+  }
+
+  .midnight-effects {
+    grid-column: 1 / -1;
+  }
+}

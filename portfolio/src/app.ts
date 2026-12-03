@@ -1,4 +1,5 @@
 import { DATA } from "./data";
+import { bindMidnightShowcase, renderMidnightShowcase } from "./midnight";
 import { initGithubHeatmap } from "./githubHeatmap";
 import {
   buildDossierMatrix,
@@ -309,42 +310,7 @@ function renderHome(main: HTMLElement) {
   const c = DATA.copy;
 
   main.innerHTML = `
-    <section class="sec" id="about" data-surface="sodium" aria-labelledby="about-title">
-      <div class="grid about-layout">
-        <div class="about-portrait-col">
-          <p class="t-micro" style="margin-bottom:12px;">(About · Portrait)</p>
-          <figure>
-            <canvas class="portrait-canvas" id="home-portrait-canvas" role="img" aria-label="Portrait of Georgios Zacharidis with the GZVS logo and motto VS stands for Virtutem Sequere"></canvas>
-            <div class="scrubber-wrap">
-              <div class="scrubber-head">
-                <label class="t-micro" for="home-res-scrubber">Pixel resolution</label>
-                <output class="t-micro tnum" id="home-res-output" for="home-res-scrubber">Original</output>
-              </div>
-              <input class="scrubber-input" type="range" id="home-res-scrubber" min="0" max="3" step="1" value="3">
-              <div class="scrubber-controls-row">
-                <span class="t-micro">${esc(DATA.meta.motto)}</span>
-                <button type="button" class="chip-toggle t-micro" id="home-quant-btn" aria-pressed="false">(4-colour raster)</button>
-              </div>
-            </div>
-          </figure>
-        </div>
-
-        <div class="about-copy-col">
-          <p class="t-micro about-location">${esc(DATA.meta.location)}</p>
-          <h1 class="t-h1" id="about-title">${esc(DATA.meta.fullName)}</h1>
-          <h2 class="t-h2 about-lead reveal-text">${esc(c.aboutLead)}</h2>
-          <div class="about-paras">
-            <p class="t-body reveal-text">${esc(c.aboutP1)}</p>
-            <p class="t-body reveal-text">${esc(c.aboutP2)}</p>
-          </div>
-          <div class="about-links-row t-micro">
-            <a class="btn-text u-anim" href="#/stack">(Browse 31 technologies)</a>
-            <a class="btn-text u-anim" href="#/studies">(View degrees &amp; certifications)</a>
-            <a class="btn-text u-anim" href="#/interests">(Interests &amp; Georgie ZaXX)</a>
-          </div>
-        </div>
-      </div>
-    </section>
+    ${renderMidnightShowcase()}
 
     <section class="hero-sec" id="hero" data-surface="sodium" aria-label="Animated GZVS logo">
       <figure class="hero-display-wrap">
@@ -373,6 +339,25 @@ function renderHome(main: HTMLElement) {
             <a class="u-anim" href="${esc(DATA.meta.linkedin)}" target="_blank" rel="noopener noreferrer">(LinkedIn ↗)</a>
             <a class="u-anim" href="${esc(DATA.meta.github)}" target="_blank" rel="noopener noreferrer">(GitHub ↗)</a>
             <a class="u-anim" href="${esc(DATA.meta.spotify)}" target="_blank" rel="noopener noreferrer">(Spotify ↗)</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec" id="about" data-surface="sodium" aria-labelledby="about-title">
+      <div class="grid about-layout">
+        <div class="col-full">
+          <p class="t-micro about-location">${esc(DATA.meta.location)}</p>
+          <h2 class="t-h1" id="about-title">About</h2>
+          <h3 class="t-h2 about-lead reveal-text">${esc(c.aboutLead)}</h3>
+          <div class="about-paras">
+            <p class="t-body reveal-text">${esc(c.aboutP1)}</p>
+            <p class="t-body reveal-text">${esc(c.aboutP2)}</p>
+          </div>
+          <div class="about-links-row t-micro">
+            <a class="btn-text u-anim" href="#/stack">(Browse 31 technologies)</a>
+            <a class="btn-text u-anim" href="#/studies">(View degrees &amp; certifications)</a>
+            <a class="btn-text u-anim" href="#/interests">(Interests &amp; Georgie ZaXX)</a>
           </div>
         </div>
       </div>
@@ -470,6 +455,8 @@ function renderHome(main: HTMLElement) {
   bottomCopyBtn.addEventListener("click", () =>
     copyText(DATA.meta.email, bottomCopyBtn, `Copy ${DATA.meta.email}`)
   );
+
+  bindMidnightShowcase(main);
 
   // L1 Hero Particle Canvas
   initHeroCanvas(
