@@ -4,10 +4,26 @@ import { esc, svgBitmapText } from "./renderers";
 const defaultProject = DATA.projects.find(project => project.id === "gitloom") ?? DATA.projects[0];
 const projects = [defaultProject, ...DATA.projects.filter(project => project !== defaultProject)];
 
+const screenshots: Partial<Record<string, { src: string; width: number; height: number; alt: string }>> = {
+  gitloom: {
+    src: "/assets/gitloom-review-workspace.webp",
+    width: 920,
+    height: 582,
+    alt: "GitLoom Review Workspace with repository history, branch comparisons and release notes"
+  },
+  neurotalos: {
+    src: "/assets/neurotalos-overview.webp",
+    width: 1440,
+    height: 1010,
+    alt: "NeuroTalos Overview with the assessment dashboard and recent activity panels"
+  }
+};
+
 function projectCard(project: ProjectItem) {
   const repository = project.id === "gitloom" ? project.links[0]?.href : undefined;
-  const preview = repository
-    ? '<img src="/assets/gitloom-review-workspace.webp" width="920" height="582" alt="GitLoom Review Workspace with repository history, branch comparisons and release notes">'
+  const screenshot = screenshots[project.id];
+  const preview = screenshot
+    ? `<img data-preview="${esc(project.id)}" src="${esc(screenshot.src)}" width="${screenshot.width}" height="${screenshot.height}" alt="${esc(screenshot.alt)}">`
     : `<div class="midnight-project-emblem">
         ${project.iconSrc
           ? `<img src="${esc(project.iconSrc)}" alt="" width="68" height="68">`

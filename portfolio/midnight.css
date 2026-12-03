@@ -159,6 +159,10 @@
   object-fit: cover;
 }
 
+.midnight-project-preview > img[data-preview="neurotalos"] {
+  object-position: center top;
+}
+
 .midnight-project-emblem {
   display: grid;
   justify-items: center;
