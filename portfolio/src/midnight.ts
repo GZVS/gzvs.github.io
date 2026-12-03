@@ -1,10 +1,10 @@
-import { DATA } from "./data";
+import { DATA, type ProjectItem } from "./data";
 import { esc, svgBitmapText } from "./renderers";
 
-const featuredIds = ["gitloom", "neurotalos", "crimson-pulse"];
-const featured = featuredIds.map(id => DATA.projects.find(project => project.id === id)!);
+const defaultProject = DATA.projects.find(project => project.id === "gitloom") ?? DATA.projects[0];
+const projects = [defaultProject, ...DATA.projects.filter(project => project !== defaultProject)];
 
-function projectCard(project: (typeof featured)[number]) {
+function projectCard(project: ProjectItem) {
   const repository = project.id === "gitloom" ? project.links[0]?.href : undefined;
   const preview = repository
     ? '<img src="/assets/gitloom-review-workspace.webp" width="920" height="582" alt="GitLoom Review Workspace with repository history, branch comparisons and release notes">'
@@ -28,18 +28,18 @@ function projectCard(project: (typeof featured)[number]) {
 export function renderMidnightShowcase() {
   const { brand, email, fullName, github, role } = DATA.meta;
   return `
-    <section class="midnight-showcase" data-surface="ink" aria-label="Featured projects and profile">
+    <section class="midnight-showcase" data-surface="ink" aria-label="Projects and profile">
       <div class="midnight-layout">
-        <aside class="midnight-sidebar" aria-label="Featured projects">
+        <aside class="midnight-sidebar" aria-label="Projects">
           <div class="midnight-brand" role="img" aria-label="${esc(brand)}">${svgBitmapText(brand, 5, "currentColor", { fluid: true, ariaHidden: true, bold: true })}</div>
-          <div class="midnight-picker" role="group" aria-label="Select a featured project">
-            ${featured.map((project, index) => `<button type="button" data-midnight-project="${project.id}" aria-controls="midnight-project" aria-pressed="${index === 0}">${esc(project.name)}</button>`).join("")}
+          <div class="midnight-picker" role="group" aria-label="Select a project">
+            ${projects.map(project => `<button type="button" data-midnight-project="${project.id}" aria-controls="midnight-project" aria-pressed="${project === defaultProject}">${esc(project.name)}</button>`).join("")}
           </div>
           <a class="midnight-github" href="${esc(github)}" target="_blank" rel="noopener noreferrer">GitHub profile <span aria-hidden="true">↗</span></a>
         </aside>
 
         <article class="midnight-project" id="midnight-project" aria-labelledby="midnight-project-title" aria-live="polite">
-          ${projectCard(featured[0])}
+          ${projectCard(defaultProject)}
         </article>
 
         <aside class="midnight-profile" aria-labelledby="midnight-profile-name">
@@ -76,7 +76,7 @@ export function bindMidnightShowcase(main: HTMLElement) {
   for (const button of buttons) {
     button.addEventListener("click", () => {
       if (button.getAttribute("aria-pressed") === "true") return;
-      const project = featured.find(item => item.id === button.dataset.midnightProject);
+      const project = projects.find(item => item.id === button.dataset.midnightProject);
       if (!project) return;
 
       for (const option of buttons) option.setAttribute("aria-pressed", String(option === button));
