@@ -11,7 +11,6 @@ import {
   makeRng,
   motion,
   svgBitmapText,
-  TRACK_COLORS,
   TRAIL_COLORS
 } from "./renderers";
 import {
@@ -154,75 +153,6 @@ function hideTip() {
   if (tipEl) tipEl.classList.remove("is-visible");
 }
 
-// Diagonal Pixel Wipe transition
-let wipeActive = false;
-function playWipe(onFull?: () => void) {
-  const wipeCanvas = document.getElementById("wipe-canvas") as HTMLCanvasElement | null;
-  if (!state.motionOn || wipeActive || !wipeCanvas) {
-    if (onFull) onFull();
-    return;
-  }
-  const ctx = wipeCanvas.getContext("2d");
-  if (!ctx) {
-    if (onFull) onFull();
-    return;
-  }
-  wipeActive = true;
-  const w = window.innerWidth;
-  const h = window.innerHeight;
-  const dpr = Math.min(window.devicePixelRatio || 1, 2);
-  wipeCanvas.width = Math.round(w * dpr);
-  wipeCanvas.height = Math.round(h * dpr);
-  wipeCanvas.classList.add("is-active");
-  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-
-  const cell = w >= 768 ? 48 : 32;
-  const cols = Math.ceil(w / cell);
-  const rows = Math.ceil(h / cell);
-  const maxDiag = cols + rows - 2 || 1;
-  const start = performance.now();
-  let swapped = false;
-
-  function step(now: number) {
-    const elapsed = now - start;
-    ctx!.clearRect(0, 0, w, h);
-    if (elapsed < 240) {
-      const prog = elapsed / 240;
-      const limit = prog * (maxDiag + 1);
-      for (let r = 0; r < rows; r++) {
-        for (let c = 0; c < cols; c++) {
-          if (c + r <= limit) {
-            ctx!.fillStyle = TRACK_COLORS[(c + r) % 4];
-            ctx!.fillRect(c * cell, r * cell, cell, cell);
-          }
-        }
-      }
-    } else {
-      if (!swapped) {
-        swapped = true;
-        if (onFull) onFull();
-      }
-      const prog = Math.min(1, (elapsed - 240) / 240);
-      const limit = prog * (maxDiag + 1);
-      for (let r = 0; r < rows; r++) {
-        for (let c = 0; c < cols; c++) {
-          if (c + r > limit) {
-            ctx!.fillStyle = TRACK_COLORS[(c + r) % 4];
-            ctx!.fillRect(c * cell, r * cell, cell, cell);
-          }
-        }
-      }
-      if (prog >= 1) {
-        wipeCanvas!.classList.remove("is-active");
-        wipeActive = false;
-        motion.remove(step);
-      }
-    }
-  }
-  motion.add(step);
-}
-
-// Pixel Trail on fine pointers (sodium & paper surfaces)
 function initTrail() {
   if (!window.matchMedia || !window.matchMedia("(pointer: fine)").matches) return;
   const trailCanvas = document.getElementById("trail-canvas") as HTMLCanvasElement | null;
@@ -312,186 +242,133 @@ function renderHome(main: HTMLElement) {
   main.innerHTML = `
     ${renderMidnightShowcase()}
 
-    <section class="hero-sec" id="hero" data-surface="sodium" aria-label="Animated GZVS logo">
-      <figure class="hero-display-wrap">
-        <canvas class="hero-canvas" id="hero-canvas" aria-hidden="true"></canvas>
-        <figcaption class="hero-caption hero-sub-row t-micro">
-          <span id="hero-cycle-caption">${esc(c.heroCycle[0].caption)}</span>
-          <span>Dynamics 365 F&amp;O · Azure · C# · AI Agents</span>
-        </figcaption>
-      </figure>
-
-      <div class="grid hero-bottom-row" style="padding-inline:0;">
-        <div class="hero-split-wrap t-lead reveal-text">
-          ${c.heroSplit
-            .map(line => {
-              const onlyR = !line.left && line.right ? " only-right" : "";
-              return `<div class="split-line${onlyR}"><span>${esc(line.left)}</span><span class="frag-right">${esc(line.right)}</span></div>`;
-            })
-            .join("")}
-        </div>
-        <div class="hero-final-wrap">
-          <div style="display:flex;flex-wrap:wrap;align-items:center;gap:16px;">
-            <a class="btn-primary t-small" href="#/projects"><span>View projects</span></a>
-            <button type="button" class="btn-text t-small u-anim" id="hero-copy-email">(${esc(DATA.meta.email)})</button>
-          </div>
-          <div style="display:flex;align-items:center;gap:16px;" class="t-micro">
-            <a class="u-anim" href="${esc(DATA.meta.linkedin)}" target="_blank" rel="noopener noreferrer">(LinkedIn ↗)</a>
-            <a class="u-anim" href="${esc(DATA.meta.github)}" target="_blank" rel="noopener noreferrer">(GitHub ↗)</a>
-            <a class="u-anim" href="${esc(DATA.meta.spotify)}" target="_blank" rel="noopener noreferrer">(Spotify ↗)</a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="sec" id="about" data-surface="sodium" aria-labelledby="about-title">
-      <div class="grid about-layout">
-        <div class="col-full">
-          <p class="t-micro about-location">${esc(DATA.meta.location)}</p>
-          <h2 class="t-h1" id="about-title">About</h2>
-          <h3 class="t-h2 about-lead reveal-text">${esc(c.aboutLead)}</h3>
-          <div class="about-paras">
-            <p class="t-body reveal-text">${esc(c.aboutP1)}</p>
-            <p class="t-body reveal-text">${esc(c.aboutP2)}</p>
-          </div>
-          <div class="about-links-row t-micro">
-            <a class="btn-text u-anim" href="#/stack">(Browse 31 technologies)</a>
-            <a class="btn-text u-anim" href="#/studies">(View degrees &amp; certifications)</a>
-            <a class="btn-text u-anim" href="#/interests">(Interests &amp; Georgie ZaXX)</a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="sec" id="numbers" data-surface="ink">
-      <h2 class="visually-hidden">Engineering summary numbers and local time in Greece</h2>
-      <div class="grid">
-        <p class="col-1-3 t-micro">(In numbers)</p>
-      </div>
-      <div class="grid stats-grid-row">
-        <div class="stats-items" id="stats-items"></div>
-      </div>
-      <div class="grid countdown-block">
-        <div class="col-full">
-          <p class="t-micro">(Greece local time · Europe/Athens)</p>
-          <div id="clock-wrap"></div>
-        </div>
-      </div>
-    </section>
-
-    <section class="sec" id="pillars" data-surface="ink">
-      <div class="grid">
-        <p class="col-1-3 t-micro">(Core stack)</p>
-        <h2 class="col-5-12 t-h2 t-paper reveal-text">${esc(c.tracksLead)}</h2>
-      </div>
-      <div class="grid tracks-grid" id="tracks-grid"></div>
-    </section>
-
-    <section class="sec" id="studies-home" data-surface="paper">
-      <div class="grid">
-        <p class="col-1-3 t-micro">(Studies &amp; credentials)</p>
-        <h2 class="col-5-12 t-h2 reveal-text">${esc(c.studiesLead)}</h2>
-      </div>
-      <div class="grid days-cols" id="studies-cols"></div>
-    </section>
-
-    <section class="sec" id="projects-home" data-surface="sodium">
-      <div class="grid">
-        <p class="col-1-3 t-micro">(Selected projects)</p>
-        <h2 class="col-5-12 t-h2 reveal-text">${esc(c.projectsLead)}</h2>
-        <div class="col-full projects-preview-grid" id="projects-preview-grid"></div>
-        <div class="col-full projects-footer-link">
-          <a class="btn-text t-micro u-anim" href="#/projects">(Open full projects index)</a>
-          <a class="btn-text t-micro u-anim" href="${esc(DATA.meta.github)}" target="_blank" rel="noopener noreferrer">(github.com/gzvs ↗)</a>
-        </div>
-      </div>
-    </section>
-
-    <section class="sec" id="github-activity" data-surface="ink">
-      <div class="grid">
-        <p class="col-1-3 t-micro">(GitHub activity)</p>
-        <h2 class="col-5-12 t-h2 t-paper reveal-text">Recent commit frequency pulled live from the GitHub REST API.</h2>
-        <div class="col-full gh-heatmap-shell" id="github-heatmap-wrap"></div>
-      </div>
-    </section>
-
-    <section class="sec" id="poster" data-surface="paper">
-      <div class="grid">
-        <div class="poster-head-left t-small">
-          ${c.posterLeftHead.map(l => `<div>${esc(l)}</div>`).join("")}
-        </div>
-        <h2 class="poster-head-right t-h2">
-          ${c.posterRightHead.map(l => `<div>${esc(l)}</div>`).join("")}
-        </h2>
-      </div>
-      <div class="grid">
-        <figure class="col-full">
-          <div class="poster-wall-wrap" id="poster-wall"></div>
-          <figcaption class="poster-caption t-micro">(Press any pixel weave tile to cycle palettes. Explore <a class="u-anim" href="#/interests">Interests &amp; Georgie ZaXX</a> or draw your own <a class="u-anim" href="#/card">GZVS Pixel Card</a>.)</figcaption>
+    <div class="glass-flow">
+      <section class="glass-panel glass-identity" id="hero" aria-label="Animated GZVS logo">
+        <figure>
+          <button type="button" class="glass-logo-button" id="hero-morph" aria-label="Change the animated GZVS logo">
+            <canvas class="hero-canvas" id="hero-canvas" aria-hidden="true"></canvas>
+          </button>
+          <figcaption class="hero-caption t-micro">
+            <span id="hero-cycle-caption">${esc(c.heroCycle[0].caption)}</span>
+            <span>${esc(DATA.meta.motto)}</span>
+          </figcaption>
         </figure>
-      </div>
-    </section>
+      </section>
 
-    <section class="sec" id="matrix" data-surface="sodium">
-      <div class="grid">
-        <p class="col-1-3 t-micro">(Engineering matrix)</p>
-        <h2 class="col-5-12 t-h2 reveal-text">44 cells: every skill, project and credential on one grid.</h2>
-        <div class="col-full" id="home-matrix-wrap"></div>
-        <div class="col-full passes-cta-row">
-          <button type="button" class="btn-primary t-small" id="bottom-copy-email"><span>Copy ${esc(DATA.meta.email)}</span></button>
-          <a class="btn-text t-small u-anim" href="mailto:${esc(DATA.meta.email)}">(Open mail client)</a>
-          <a class="btn-text t-small u-anim" href="#/card">(Make a GZVS pixel card)</a>
+      <section class="glass-panel" id="projects-home" aria-labelledby="projects-home-title">
+        <header class="glass-heading">
+          <div>
+            <h2 id="projects-home-title">Projects</h2>
+            <p>Native apps and browser extensions for macOS, Windows, and Chrome.</p>
+          </div>
+          <a class="glass-link" href="#/projects">Browse projects <span aria-hidden="true">→</span></a>
+        </header>
+        <div class="projects-preview-grid" id="projects-preview-grid"></div>
+      </section>
+
+      <section class="glass-panel" id="pillars" aria-labelledby="stack-home-title">
+        <header class="glass-heading">
+          <div>
+            <h2 id="stack-home-title">Stack</h2>
+            <p>Enterprise ERP, cloud, data, and AI agents.</p>
+          </div>
+          <a class="glass-link" href="#/stack">Explore ${DATA.skills.length} technologies <span aria-hidden="true">→</span></a>
+        </header>
+        <div class="grid tracks-grid" id="tracks-grid"></div>
+      </section>
+
+      <section class="glass-panel" id="studies-home" aria-labelledby="studies-home-title">
+        <header class="glass-heading">
+          <div>
+            <h2 id="studies-home-title">Studies</h2>
+            <p>Degrees, intensive development programs, and professional certifications.</p>
+          </div>
+          <a class="glass-link" href="#/studies">View credentials <span aria-hidden="true">→</span></a>
+        </header>
+        <div class="glass-studies" id="studies-cols"></div>
+      </section>
+
+      <section class="glass-panel" id="interests-home" aria-labelledby="interests-home-title">
+        <header class="glass-heading">
+          <div>
+            <h2 id="interests-home-title">Interests</h2>
+            <p>Native development, security tools, and original music as Georgie ZaXX.</p>
+          </div>
+          <a class="glass-link" href="#/interests">Explore interests <span aria-hidden="true">→</span></a>
+        </header>
+        <div class="glass-interests">
+          ${DATA.interests.map(interest => `
+            <article class="glass-tile glass-interest">
+              <p class="glass-kicker">${esc(interest.category)}</p>
+              <h3>${esc(interest.label)}</h3>
+              <p>${esc(interest.description)}</p>
+              ${interest.link ? `<a class="glass-link" href="${esc(interest.link.href)}" target="_blank" rel="noopener noreferrer">${esc(interest.link.label)} <span aria-hidden="true">↗</span></a>` : ""}
+            </article>
+          `).join("")}
         </div>
-      </div>
-    </section>
-  `;
+      </section>
 
-  // Wire copy email buttons
-  const heroCopyBtn = document.getElementById("hero-copy-email")!;
-  heroCopyBtn.addEventListener("click", () =>
-    copyText(DATA.meta.email, heroCopyBtn, `(${DATA.meta.email})`)
-  );
-  const bottomCopyBtn = document.getElementById("bottom-copy-email")!;
-  bottomCopyBtn.addEventListener("click", () =>
-    copyText(DATA.meta.email, bottomCopyBtn, `Copy ${DATA.meta.email}`)
-  );
+      <section class="glass-panel" id="github-activity" aria-labelledby="github-activity-title">
+        <header class="glass-heading">
+          <div>
+            <h2 id="github-activity-title">GitHub activity</h2>
+            <p>Commit frequency across public repositories, fetched from GitHub.</p>
+          </div>
+          <a class="glass-link" href="${esc(DATA.meta.github)}" target="_blank" rel="noopener noreferrer">GitHub profile <span aria-hidden="true">↗</span></a>
+        </header>
+        <div class="gh-heatmap-shell" id="github-heatmap-wrap"></div>
+      </section>
+
+      <section class="glass-panel" id="about" aria-labelledby="about-title">
+        <header class="glass-heading">
+          <div>
+            <h2 id="about-title">About</h2>
+            <p>${esc(c.aboutLead)}</p>
+          </div>
+          <a class="glass-link" href="mailto:${esc(DATA.meta.email)}">Get in touch <span aria-hidden="true">→</span></a>
+        </header>
+        <div class="about-paras">
+          <p>${esc(c.aboutP1)}</p>
+          <p>${esc(c.aboutP2)}</p>
+        </div>
+        <dl class="glass-facts" id="numbers">
+          <div><dt>Projects</dt><dd>${DATA.projects.length}</dd></div>
+          <div><dt>Technologies</dt><dd>${DATA.skills.length}</dd></div>
+          <div><dt>Credentials</dt><dd>${DATA.credentials.length}</dd></div>
+          <div><dt>Local time in Greece</dt><dd><time id="clock-wrap"></time></dd></div>
+        </dl>
+      </section>
+
+      <section class="glass-panel glass-playground" aria-labelledby="playground-title">
+        <header class="glass-heading">
+          <div>
+            <h2 id="playground-title">Playground</h2>
+            <p>Explore the portfolio as a pixel grid, recolour a weave, or make your own card.</p>
+          </div>
+          <a class="glass-link" href="#/card">Make a pixel card <span aria-hidden="true">→</span></a>
+        </header>
+        <details id="matrix">
+          <summary>Engineering matrix</summary>
+          <div id="home-matrix-wrap"></div>
+        </details>
+        <details id="poster">
+          <summary>Interactive pixel weaves</summary>
+          <div class="poster-wall-wrap" id="poster-wall"></div>
+        </details>
+      </section>
+    </div>
+  `;
 
   bindMidnightShowcase(main);
 
   // L1 Hero Particle Canvas
   initHeroCanvas(
     document.getElementById("hero-canvas") as HTMLCanvasElement,
+    document.getElementById("hero-morph") as HTMLButtonElement,
     document.getElementById("hero-cycle-caption")!,
     () => state.motionOn,
     fn => state.routeCleanup.push(fn)
   );
-
-  // Fit hero split lines
-  const splitWrap = main.querySelector(".hero-split-wrap");
-  const fitHeroSplitLines = () => {
-    if (!splitWrap) return;
-    const lines = Array.from(splitWrap.querySelectorAll<HTMLElement>(".split-line"));
-    if (window.innerWidth < 768) {
-      lines.forEach(ln => ln.classList.remove("is-stacked"));
-      return;
-    }
-    const wrapW = splitWrap.clientWidth;
-    lines.forEach(ln => {
-      ln.classList.remove("is-stacked");
-      const spans = ln.querySelectorAll("span");
-      if (spans.length < 2) return;
-      const lw = spans[0].textContent ? spans[0].getBoundingClientRect().width : 0;
-      const rw = spans[1].textContent ? spans[1].getBoundingClientRect().width : 0;
-      if (lw > 0 && rw > 0 && lw + rw + 32 > wrapW) {
-        ln.classList.add("is-stacked");
-      }
-    });
-  };
-  fitHeroSplitLines();
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitHeroSplitLines);
-  const splitRo = new ResizeObserver(fitHeroSplitLines);
-  if (splitWrap) splitRo.observe(splitWrap);
-  state.routeCleanup.push(() => splitRo.disconnect());
 
   // L2 Interactive Portrait Canvas
   const portraitResSteps = [16, 32, 64, 0];
@@ -529,8 +406,7 @@ function renderHome(main: HTMLElement) {
     }
   });
 
-  // L3 Stats + Live Athens Local Clock
-  initStatsAndClock();
+  initAthensClock();
 
   // L4 Track Panels
   initTrackPanels(
@@ -576,159 +452,40 @@ function renderHome(main: HTMLElement) {
   });
 }
 
-function initStatsAndClock() {
-  const statsWrap = document.getElementById("stats-items")!;
-  const statsData = [
-    { val: DATA.projects.length, label: "software projects" },
-    { val: DATA.skills.length, label: "core technologies" },
-    { val: DATA.credentials.filter(c => c.kind === "cert").length, label: "certifications" },
-    { val: DATA.credentials.filter(c => c.kind !== "cert").length, label: "degrees & bootcamps" },
-    { val: DATA.interests.length, label: "creative focuses" }
-  ];
-
-  statsWrap.innerHTML = statsData
-    .map(
-      (s, idx) => `
-      <div class="stat-item" data-sidx="${idx}">
-        <div class="stat-glyph">${svgBitmapText(String(s.val).padStart(2, "0"), 10, DATA.tokens.sodium, { className: "stat-svg", ariaHidden: true, bold: true })}</div>
-        <p class="t-small t-sodium stat-label">${esc(s.label)}</p>
-      </div>
-    `
-    )
-    .join("");
-
-  if (state.motionOn) {
-    const io = new IntersectionObserver(
-      entries => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) {
-            io.disconnect();
-            statsData.forEach((s, idx) => {
-              const box = statsWrap.querySelector(`[data-sidx="${idx}"] .stat-glyph`);
-              if (!box) return;
-              window.setTimeout(() => {
-                let step = 0;
-                const timer = window.setInterval(() => {
-                  step++;
-                  const cur = step >= 10 ? s.val : Math.round((s.val * step) / 10);
-                  box.innerHTML = svgBitmapText(String(cur).padStart(2, "0"), 10, DATA.tokens.sodium, {
-                    className: "stat-svg",
-                    ariaHidden: true,
-                    bold: true
-                  });
-                  if (step >= 10) window.clearInterval(timer);
-                }, 80);
-              }, idx * 70);
-            });
-          }
-        }
-      },
-      { threshold: 0.4 }
-    );
-    io.observe(statsWrap);
-    state.routeCleanup.push(() => io.disconnect());
-  }
-
-  // Live Greece (Europe/Athens) bitmap clock
-  const clockWrap = document.getElementById("clock-wrap")!;
-  let clockTimer = 0;
-
-  function clockCellH() {
-    const w = window.innerWidth;
-    if (w >= 1440) return 11;
-    if (w >= 1024) return 9;
-    if (w >= 768) return 7;
-    if (w >= 390) return 5.5;
-    return 4.5;
-  }
-
-  function renderClock() {
-    const now = new Date();
-    const fmt = new Intl.DateTimeFormat("en-GB", {
-      timeZone: "Europe/Athens",
-      hour: "2-digit",
-      minute: "2-digit",
-      second: "2-digit",
-      hour12: false
-    });
-    const parts = fmt.formatToParts(now);
-    const hh = parts.find(p => p.type === "hour")?.value || "00";
-    const mm = parts.find(p => p.type === "minute")?.value || "00";
-    const ss = parts.find(p => p.type === "second")?.value || "00";
-    const ch = clockCellH();
-    const sepGap = Math.max(4, Math.floor(ch * 0.7));
-
-    clockWrap.innerHTML = `
-      <div class="countdown-row">
-        <div class="cd-pair">
-          <div class="cd-group">
-            ${svgBitmapText(hh, ch, DATA.tokens.sodium, { ariaHidden: true, bold: true })}
-            <span class="t-micro cd-group-label">hours</span>
-          </div>
-          <div style="margin:0 ${sepGap}px;">${svgBitmapText(":", ch, DATA.tokens.sodium, { ariaHidden: true, bold: true })}</div>
-          <div class="cd-group">
-            ${svgBitmapText(mm, ch, DATA.tokens.sodium, { ariaHidden: true, bold: true })}
-            <span class="t-micro cd-group-label">minutes</span>
-          </div>
-          <div style="margin:0 ${sepGap}px;">${svgBitmapText(":", ch, DATA.tokens.sodium, { ariaHidden: true, bold: true })}</div>
-          <div class="cd-group">
-            ${svgBitmapText(ss, ch, DATA.tokens.sodium, { ariaHidden: true, bold: true })}
-            <span class="t-micro cd-group-label">seconds</span>
-          </div>
-        </div>
-      </div>
-    `;
-    const msToNext = 1000 - (Date.now() % 1000) + 15;
-    clockTimer = window.setTimeout(renderClock, msToNext);
-  }
-
-  renderClock();
-  const onResize = () => {
-    window.clearTimeout(clockTimer);
-    renderClock();
-  };
-  window.addEventListener("resize", onResize, { passive: true });
-  state.routeCleanup.push(() => {
-    window.clearTimeout(clockTimer);
-    window.removeEventListener("resize", onResize);
+function initAthensClock() {
+  const clock = document.getElementById("clock-wrap")!;
+  const formatter = new Intl.DateTimeFormat("en-GB", {
+    timeZone: "Europe/Athens",
+    hour: "2-digit",
+    minute: "2-digit",
+    second: "2-digit"
   });
+  const update = () => {
+    clock.textContent = formatter.format(new Date());
+    clock.setAttribute("datetime", clock.textContent);
+  };
+  update();
+  const timer = window.setInterval(update, 1000);
+  state.routeCleanup.push(() => window.clearInterval(timer));
 }
 
 function initStudiesHomeSection() {
-  const wrap = document.getElementById("studies-cols")!;
-  wrap.innerHTML = DATA.studyColumns
-    .map(col => {
-      const items = DATA.credentials
-        .filter(c => c.column === col.id)
-        .sort((a, b) => b.yearSort - a.yearSort);
-      return `
-        <div class="day-col">
-          ${svgBitmapText(col.num, 7, DATA.tokens.ink, { className: "day-num-svg", ariaHidden: true, bold: true })}
-          <h3 class="t-lead">${esc(col.title)}</h3>
-          <p class="t-micro day-doors">${esc(col.sub)}</p>
-          <div class="day-session-list">
-            ${items
-              .map(
-                item => `
-              <a class="day-session-row" href="#/studies" data-track="${esc(item.track)}">
-                <div class="t-micro tnum">${esc(item.date)} · ${esc(item.kindLabel)}</div>
-                <div class="t-small day-session-title">${esc(item.title)}</div>
-                <div class="t-micro day-session-meta">
-                  <span>${esc(item.org)}</span>
-                  ${item.credentialId ? `<span>· ID ${esc(item.credentialId)}</span>` : ""}
-                </div>
-              </a>
-            `
-              )
-              .join("")}
-          </div>
-          <div class="day-col-footer">
-            <a class="btn-text t-micro u-anim" href="#/studies">(All credentials)</a>
-          </div>
-        </div>
-      `;
-    })
-    .join("");
+  const groups = [
+    { kind: "degree", title: "Degrees" },
+    { kind: "bootcamp", title: "Bootcamps" },
+    { kind: "cert", title: "Certifications" }
+  ];
+  document.getElementById("studies-cols")!.innerHTML = groups.map(group => `
+    <article class="glass-tile glass-study">
+      <h3>${group.title}</h3>
+      <ul>
+        ${DATA.credentials.filter(item => item.kind === group.kind)
+          .sort((a, b) => b.yearSort - a.yearSort)
+          .map(item => `<li><span class="glass-kicker">${esc(item.date)}</span><strong>${esc(item.title)}</strong><span>${esc(item.org)}</span></li>`)
+          .join("")}
+      </ul>
+    </article>
+  `).join("");
 }
 
 function initProjectsPreview() {
@@ -736,13 +493,13 @@ function initProjectsPreview() {
   grid.innerHTML = DATA.projects
     .map(
       p => `
-      <figure class="project-card">
+      <figure class="project-card glass-tile">
         <a class="project-card-link" href="#/projects/${esc(p.id)}">
-          <canvas class="portrait-canvas" data-pid="${esc(p.id)}" role="img" aria-label="Raster emblem for ${esc(p.name)}"></canvas>
+          <canvas class="portrait-canvas" data-pid="${esc(p.id)}" aria-hidden="true"></canvas>
           <figcaption class="project-card-figcap">
-            <p class="t-micro">${esc(p.platform)}</p>
+            <p class="glass-kicker">${esc(p.platform)}</p>
             <h3 class="t-lead project-card-name">${esc(p.name)}</h3>
-            <p class="t-micro project-card-meta">${esc(p.summary)}</p>
+            <p class="project-card-meta">${esc(p.summary)}</p>
           </figcaption>
         </a>
       </figure>
@@ -816,7 +573,7 @@ function initChrome() {
 
   const headerNav = document.getElementById("header-nav")!;
   headerNav.innerHTML = DATA.nav
-    .map(n => `<a class="nav-link t-micro u-anim" href="${esc(n.href)}">(${esc(n.label)})</a>`)
+    .map(n => `<a class="nav-link t-micro u-anim" href="${esc(n.href)}">${esc(n.label)}</a>`)
     .join("");
 
   const menuNav = document.getElementById("menu-nav")!;
@@ -839,50 +596,25 @@ function initChrome() {
 
   // Footer
   const footer = document.getElementById("site-footer")!;
-  const stairCells = 96;
-  let stairRects = "";
-  for (let i = 0; i < stairCells; i++) {
-    const col = TRACK_COLORS[Math.floor(i / 4) % 4];
-    stairRects += `<rect x="${i}" y="0" width="1" height="1" fill="${col}"/>`;
-  }
   const year = new Date().getFullYear();
   footer.innerHTML = `
-    <div class="grid">
-      <div class="col-full">
-        ${svgBitmapText(DATA.meta.brand, 10, DATA.tokens.sodium, { fluid: true, className: "footer-logo-svg", ariaHidden: true, bold: true })}
+    <div class="glass-footer">
+      <div>
+        <a class="glass-footer-brand" href="#/" aria-label="GZVS home">${svgBitmapText(DATA.meta.brand, 4, "currentColor", { ariaHidden: true, bold: true })}</a>
+        <p>${esc(DATA.meta.fullName)}</p>
+        <p class="glass-kicker">${esc(DATA.meta.motto)}</p>
       </div>
+      <nav aria-label="Footer">
+        ${DATA.nav.map(item => `<a href="${esc(item.href)}">${esc(item.label)}</a>`).join("")}
+      </nav>
+      <div class="glass-footer-contact">
+        <a href="mailto:${esc(DATA.meta.email)}">${esc(DATA.meta.email)}</a>
+        <a href="${esc(DATA.meta.linkedin)}" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+        <a href="${esc(DATA.meta.github)}" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+        <a href="${esc(DATA.meta.spotify)}" target="_blank" rel="noopener noreferrer">Georgie ZaXX ↗</a>
+      </div>
+      <small>© ${year} ${esc(DATA.meta.fullName)}</small>
     </div>
-    <div class="grid footer-cols">
-      <div class="footer-block">
-        <p class="t-micro footer-block-head">(Who)</p>
-        <p class="t-small">${esc(DATA.meta.fullName)}<br>${esc(DATA.meta.role)}<br>${esc(DATA.meta.location)}<br>${esc(DATA.meta.motto)}</p>
-      </div>
-      <div class="footer-block">
-        <p class="t-micro footer-block-head">(Contact &amp; Links)</p>
-        <ul class="footer-nav-list">
-          <li><a class="btn-text t-small u-anim" href="mailto:${esc(DATA.meta.email)}">${esc(DATA.meta.email)}</a></li>
-          <li><a class="btn-text t-small u-anim" href="${esc(DATA.meta.linkedin)}" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a></li>
-          <li><a class="btn-text t-small u-anim" href="${esc(DATA.meta.github)}" target="_blank" rel="noopener noreferrer">GitHub ↗</a></li>
-          <li><a class="btn-text t-small u-anim" href="${esc(DATA.meta.spotify)}" target="_blank" rel="noopener noreferrer">Georgie ZaXX on Spotify ↗</a></li>
-        </ul>
-      </div>
-      <div class="footer-block">
-        <p class="t-micro footer-block-head">(Sections)</p>
-        <ul class="footer-nav-list">
-          <li><a class="btn-text t-small u-anim" href="#/">(Front page)</a></li>
-          ${DATA.nav.map(n => `<li><a class="btn-text t-small u-anim" href="${esc(n.href)}">(${esc(n.label)})</a></li>`).join("")}
-        </ul>
-      </div>
-      <div class="footer-block">
-        <p class="t-micro footer-block-head">(Colophon)</p>
-        <p class="t-small">${esc(DATA.copy.colophon)}</p>
-      </div>
-    </div>
-    <div class="grid footer-bottom">
-      <p class="footer-honesty t-small">© ${year} ${esc(DATA.meta.fullName)} (gzvs). All rights reserved.</p>
-      <p class="footer-ver t-micro">gzvs.github.io</p>
-    </div>
-    <svg class="footer-staircase" viewBox="0 0 ${stairCells} 1" preserveAspectRatio="none" shape-rendering="crispEdges" aria-hidden="true">${stairRects}</svg>
   `;
 
   document.getElementById("motion-toggle-desktop")!.addEventListener("click", () => setMotionState(!state.motionOn));
@@ -910,17 +642,16 @@ function initChrome() {
   }
 
   openBtn.addEventListener("click", () => {
-    playWipe(() => {
-      menuEl.classList.add("is-open");
-      document.documentElement.classList.add("menu-open");
-      openBtn.setAttribute("aria-expanded", "true");
-      background.forEach(el => { el.inert = true; });
-      closeBtn.focus();
-    });
+    menuEl.classList.add("is-open");
+    document.documentElement.classList.add("menu-open");
+    openBtn.setAttribute("aria-expanded", "true");
+    background.forEach(el => { el.inert = true; });
+    closeBtn.focus();
   });
   closeBtn.addEventListener("click", () => closeMenu(true));
   menuEl.addEventListener("click", e => {
-    if ((e.target as Element).closest("a")) closeMenu(false);
+    const link = (e.target as Element).closest("a");
+    if (link) closeMenu(link.hash === window.location.hash);
   });
   menuEl.addEventListener("keydown", e => {
     if (e.key === "Escape") {
@@ -943,87 +674,12 @@ function initChrome() {
     window.scrollTo({ top: 0, behavior: state.motionOn ? "smooth" : "auto" });
   });
 
+  const showTopButton = () => topBtn.classList.toggle("is-visible", window.scrollY >= window.innerHeight * 0.8);
+  window.addEventListener("scroll", showTopButton, { passive: true });
+
   document.addEventListener("keydown", e => {
     if (e.key === "Escape") hideTip();
   });
-}
-
-// Scroll Surface + Stepped Reveal Observers
-let surfaceHeaderIO: IntersectionObserver | null = null;
-let revealIO: IntersectionObserver | null = null;
-
-function setupObservers() {
-  if (surfaceHeaderIO) surfaceHeaderIO.disconnect();
-  if (revealIO) revealIO.disconnect();
-
-  const header = document.getElementById("site-header")!;
-  const topBtn = document.getElementById("top-btn")!;
-
-  const surfaceEls = Array.from(document.querySelectorAll("[data-surface]")).filter(
-    el => el.id !== "site-header" && el.id !== "menu" && el.id !== "top-btn"
-  );
-
-  const setHeaderSurface = (surf: string | null) => {
-    if (surf) header.setAttribute("data-surface", surf);
-  };
-  const setBottomSurface = (surf: string | null) => {
-    if (surf) topBtn.setAttribute("data-surface", surf);
-  };
-
-  const syncSurfacesAtScroll = () => {
-    const hh = header.getBoundingClientRect().height || 64;
-    const topY = hh + 4;
-    const botY = window.innerHeight - 20;
-    for (const el of surfaceEls) {
-      const r = el.getBoundingClientRect();
-      if (r.top <= topY && r.bottom >= topY) setHeaderSurface(el.getAttribute("data-surface"));
-      if (r.top <= botY && r.bottom >= botY) setBottomSurface(el.getAttribute("data-surface"));
-    }
-    topBtn.classList.toggle("is-visible", window.scrollY >= window.innerHeight * 0.8);
-  };
-
-  surfaceHeaderIO = new IntersectionObserver(
-    entries => {
-      for (const entry of entries) {
-        if (entry.isIntersecting) setHeaderSurface(entry.target.getAttribute("data-surface"));
-      }
-    },
-    { rootMargin: "-65px 0px -88% 0px" }
-  );
-  surfaceEls.forEach(el => surfaceHeaderIO!.observe(el));
-
-  window.addEventListener("scroll", syncSurfacesAtScroll, { passive: true });
-  state.routeCleanup.push(() => window.removeEventListener("scroll", syncSurfacesAtScroll));
-  syncSurfacesAtScroll();
-
-  const revealEls = Array.from(document.querySelectorAll(".reveal-text, .reveal-block"));
-  if (!state.motionOn) {
-    revealEls.forEach(el => {
-      el.classList.remove("is-pending");
-      el.classList.add("is-shown");
-    });
-  } else {
-    revealEls.forEach(el => el.classList.add("is-pending"));
-    revealIO = new IntersectionObserver(
-      entries => {
-        let batch = 0;
-        for (const entry of entries) {
-          if (entry.isIntersecting) {
-            const el = entry.target;
-            const delay = Math.min(batch, 6) * 40;
-            batch++;
-            window.setTimeout(() => {
-              el.classList.remove("is-pending");
-              el.classList.add("is-shown");
-            }, delay);
-            revealIO!.unobserve(el);
-          }
-        }
-      },
-      { threshold: 0.1 }
-    );
-    revealEls.forEach(el => revealIO!.observe(el));
-  }
 }
 
 // Hash Router
@@ -1042,7 +698,9 @@ function parseRoute(hash: string): ParsedRoute {
   const queryDomain = params.get("domain");
 
   if (pathPart === "" || pathPart === "/" || pathPart === "main") return { view: "home", key: "home" };
-  if (pathPart === "about") return { view: "home", key: "home:about", anchor: "about" };
+  const isHomeAnchor = !pathPart.startsWith("/") && DATA.nav.some(item => item.href === "#" + pathPart)
+    || ["about", "hero", "numbers", "poster", "matrix"].includes(pathPart);
+  if (isHomeAnchor) return { view: "home", key: "home:" + pathPart, anchor: pathPart };
   if (pathPart === "tech-knowledge") return { view: "stack", key: "stack:" };
   if (DATA.projects.some(project => project.id === pathPart)) {
     return { view: "project", param: pathPart, key: "project:" + pathPart };
@@ -1059,39 +717,31 @@ function parseRoute(hash: string): ParsedRoute {
 
 function updateActiveNav(route: ParsedRoute) {
   const mapHref: Record<string, string> = {
-    projects: "#/projects",
-    project: "#/projects",
-    stack: "#/stack",
-    studies: "#/studies",
-    interests: "#/interests",
+    projects: "#projects-home",
+    project: "#projects-home",
+    stack: "#pillars",
+    studies: "#studies-home",
+    interests: "#interests-home",
     card: "#/card"
   };
-  const target = mapHref[route.view] || "";
+  const target = route.anchor ? "#" + route.anchor : mapHref[route.view];
   document.querySelectorAll("#header-nav a, #menu-nav a").forEach(a => {
-    if (a.getAttribute("href") === target) a.setAttribute("aria-current", "page");
+    if (a.getAttribute("href") === target) a.setAttribute("aria-current", route.anchor ? "location" : "page");
     else a.removeAttribute("aria-current");
   });
 }
 
-let currentRouteKey: string | null = null;
-let routeRevision = 0;
+let currentRoute: ParsedRoute | undefined;
 const routeHelpers: RouteHelpers = { state, saveCard, copyText };
 
-function mountRoute(route: ParsedRoute, skipWipe: boolean) {
+function mountRoute(route: ParsedRoute, initial = false) {
   const main = document.getElementById("main")!;
-  const revision = ++routeRevision;
-  const doSwap = () => {
-    if (revision !== routeRevision) return;
+  const reuseHome = currentRoute?.view === "home" && route.view === "home";
+  currentRoute = route;
 
-    while (state.routeCleanup.length > 0) {
-      const fn = state.routeCleanup.pop();
-      try {
-        if (fn) fn();
-      } catch {
-        // Ignore cleanup errors
-      }
-    }
-    hideTip();
+  hideTip();
+  if (!reuseHome) {
+    for (const cleanup of state.routeCleanup.splice(0).reverse()) cleanup();
 
     if (route.view === "home") renderHome(main);
     else if (route.view === "projects") renderProjects(main, routeHelpers);
@@ -1101,37 +751,35 @@ function mountRoute(route: ParsedRoute, skipWipe: boolean) {
     else if (route.view === "interests") renderInterests(main, routeHelpers);
     else if (route.view === "card") renderCardMaker(main, routeHelpers);
     else renderNotFound(main);
+  }
 
-    updateActiveNav(route);
-    setupObservers();
-    const anchor = route.anchor ? document.getElementById(route.anchor) : null;
-    if (anchor) anchor.scrollIntoView({ behavior: "instant" });
-    else window.scrollTo({ top: 0, behavior: "instant" });
+  updateActiveNav(route);
+  const anchor = route.anchor ? document.getElementById(route.anchor) : null;
+  if (anchor) {
+    if (anchor instanceof HTMLDetailsElement) anchor.open = true;
+    anchor.scrollIntoView({ behavior: "instant" });
+  } else {
+    window.scrollTo({ top: 0, behavior: "instant" });
+  }
 
-    if (!skipWipe) {
-      const heading = (anchor || main).querySelector<HTMLElement>("h1, h2");
-      if (heading) {
-        heading.tabIndex = -1;
-        heading.focus({ preventScroll: true });
-      }
+  if (!initial) {
+    const heading = anchor
+      ? anchor.querySelector<HTMLElement>("h2, summary") ?? anchor
+      : main.querySelector<HTMLElement>("h1");
+    if (heading) {
+      heading.tabIndex = -1;
+      heading.focus({ preventScroll: true });
     }
-  };
-
-  if (skipWipe) doSwap();
-  else playWipe(doSwap);
+  }
 }
 
 document.addEventListener("DOMContentLoaded", () => {
   initChrome();
   initTrail();
-  const initial = parseRoute(window.location.hash);
-  currentRouteKey = initial.key;
-  mountRoute(initial, true);
+  mountRoute(parseRoute(window.location.hash), true);
 
   window.addEventListener("hashchange", () => {
     const next = parseRoute(window.location.hash);
-    if (next.key === currentRouteKey) return;
-    currentRouteKey = next.key;
-    mountRoute(next, false);
+    if (next.key !== currentRoute?.key) mountRoute(next);
   });
 });

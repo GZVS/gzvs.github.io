@@ -97,11 +97,12 @@ export const DATA = {
     portraitSrc: "/assets/georgios-portfolio-portrait.jpg"
   },
   nav: [
-    { label: "Projects", href: "#/projects" },
-    { label: "Stack", href: "#/stack" },
-    { label: "Studies", href: "#/studies" },
-    { label: "Interests", href: "#/interests" },
-    { label: "Card", href: "#/card" }
+    { label: "Projects", href: "#projects-home" },
+    { label: "Stack", href: "#pillars" },
+    { label: "Studies", href: "#studies-home" },
+    { label: "Interests", href: "#interests-home" },
+    { label: "GitHub activity", href: "#github-activity" },
+    { label: "Pixel card", href: "#/card" }
   ],
   glyphs: {
     "0": [".#####.", "#.....#", "#....##", "#...#.#", "#..#..#", "#.#...#", "##....#", "#.....#", ".#####."],

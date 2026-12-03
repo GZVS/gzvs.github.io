@@ -84,11 +84,10 @@ export function renderProjects(main: HTMLElement, h: RouteHelpers) {
   const { state } = h;
 
   main.innerHTML = `
-    <section class="sub-sec" data-surface="sodium">
+    <section class="sub-sec glass-route" data-surface="ink">
       <div class="grid">
-        <p class="col-1-3 t-micro">(Projects)</p>
-        <div class="col-5-12">
-          <h1 class="t-h1" tabindex="-1">Five builds, three platforms.</h1>
+        <div class="col-full glass-route-heading">
+          <h1 class="t-h1" tabindex="-1">Projects</h1>
           <p class="t-body" style="margin-top:16px;">Hover any emblem to swap its raster palette, or open a project to inspect the full architecture, highlights and store links.</p>
           <div style="margin-top:24px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;">
             <div class="seg-group" role="group" aria-label="Filter projects by platform" id="proj-plat-group">
@@ -186,7 +185,7 @@ export function renderProjectDetail(main: HTMLElement, id: string, h: RouteHelpe
 
   document.title = proj.name + DATA.copy.siteTitleSuffix;
   main.innerHTML = `
-    <section class="sub-sec" data-surface="paper">
+    <section class="sub-sec glass-route" data-surface="ink">
       <div class="grid">
         <div class="col-1-5">
           <figure>
@@ -211,7 +210,7 @@ export function renderProjectDetail(main: HTMLElement, id: string, h: RouteHelpe
         </div>
 
         <div class="col-7-12">
-          <p class="t-micro">(Project ${String(idx + 1).padStart(2, "0")}/${String(DATA.projects.length).padStart(2, "0")}) · <a class="u-anim" href="#/projects">(All projects)</a></p>
+          <p class="t-micro"><a class="u-anim" href="#/projects">← All projects</a></p>
           <h1 class="t-h1" tabindex="-1" style="margin-top:8px;">${esc(proj.name)}</h1>
           <p class="t-lead" style="margin-top:16px;">${esc(proj.platform)} · ${esc(proj.status)}</p>
           <p class="t-body" style="margin-top:24px;">${esc(proj.description)}</p>
@@ -282,11 +281,10 @@ export function renderStack(main: HTMLElement, queryDomain: string | null, h: Ro
   }
 
   main.innerHTML = `
-    <section class="sub-sec" data-surface="paper">
+    <section class="sub-sec glass-route" data-surface="ink">
       <div class="grid">
-        <p class="col-1-3 t-micro">(Tech knowledge)</p>
-        <div class="col-5-12">
-          <h1 class="t-h1" tabindex="-1">31 technologies, three domains.</h1>
+        <div class="col-full glass-route-heading">
+          <h1 class="t-h1" tabindex="-1">Technology stack</h1>
           <p class="t-body" style="margin-top:16px;">Search by language, cloud service or AI agent tool. Press any row to inspect how it is applied in enterprise and personal work.</p>
         </div>
       </div>
@@ -296,7 +294,7 @@ export function renderStack(main: HTMLElement, queryDomain: string | null, h: Ro
           <div class="col-full route-controls-inner">
             <div class="field-group">
               <label class="visually-hidden" for="stack-search">Search technologies</label>
-              <input class="text-input" type="search" id="stack-search" placeholder="Search C#, Azure, MCP, X++..." value="${esc(state.stackFilter.query)}">
+              <input class="text-input" type="search" id="stack-search" placeholder="Search technologies" value="${esc(state.stackFilter.query)}">
             </div>
             <div class="track-toggles-wrap" id="stack-domain-toggles">
               ${DATA.tracks
@@ -470,11 +468,10 @@ export function renderStudies(main: HTMLElement, h: RouteHelpers) {
   const { state, copyText } = h;
 
   main.innerHTML = `
-    <section class="sub-sec" data-surface="paper">
+    <section class="sub-sec glass-route" data-surface="ink">
       <div class="grid">
-        <p class="col-1-3 t-micro">(Studies)</p>
-        <div class="col-5-12">
-          <h1 class="t-h1" tabindex="-1">Education &amp; credentials.</h1>
+        <div class="col-full glass-route-heading">
+          <h1 class="t-h1" tabindex="-1">Studies &amp; credentials</h1>
           <p class="t-body" style="margin-top:16px;">Academic degrees in Information Technology and Management Information Systems, intensive C# and Java bootcamps, and verified Microsoft certifications.</p>
         </div>
       </div>
@@ -608,18 +605,17 @@ export function renderInterests(main: HTMLElement, h: RouteHelpers) {
   const { state } = h;
 
   main.innerHTML = `
-    <section class="sub-sec" data-surface="paper">
+    <section class="sub-sec glass-route" data-surface="ink">
       <div class="grid">
-        <p class="col-1-3 t-micro">(Beyond enterprise)</p>
-        <div class="col-5-12">
-          <h1 class="t-h1" tabindex="-1">Interests &amp; creative focus.</h1>
+        <div class="col-full glass-route-heading">
+          <h1 class="t-h1" tabindex="-1">Interests &amp; creative work</h1>
           <p class="t-body" style="margin-top:16px;">Native platforms, security-oriented tools, and original songwriting with AI as Georgie ZaXX on Spotify. Select any block on the grid or list to inspect.</p>
         </div>
       </div>
 
       <div class="grid venue-grid">
         <div class="col-1-8">
-          <svg class="venue-svg" id="interest-map-svg" viewBox="0 0 40 24" shape-rendering="crispEdges" role="img" aria-label="Interactive pixel map of creative and engineering interests"></svg>
+          <svg class="venue-svg" id="interest-map-svg" viewBox="0 0 40 24" shape-rendering="crispEdges" role="group" aria-label="Interactive pixel map of creative and engineering interests"></svg>
           <p class="t-micro" style="margin-top:8px;">(Map: five focus areas beyond enterprise ERP. Click any zone to focus.)</p>
         </div>
         <div class="col-9-12">
@@ -709,10 +705,9 @@ export function renderCardMaker(main: HTMLElement, h: RouteHelpers) {
   const { state, saveCard } = h;
 
   main.innerHTML = `
-    <section class="sub-sec" data-surface="ink">
+    <section class="sub-sec glass-route" data-surface="ink">
       <div class="grid">
-        <p class="col-1-3 t-micro">(Pixel card)</p>
-        <div class="col-5-12">
+        <div class="col-full glass-route-heading">
           <h1 class="t-h1" tabindex="-1">Make a GZVS pixel card.</h1>
           <p class="t-body" style="margin-top:16px;">Draw a 16 × 16 pixel emblem, set your name or greeting, and download a crisp 320 × 480 printable SVG card.</p>
         </div>
@@ -1100,10 +1095,10 @@ export function renderNotFound(main: HTMLElement) {
   document.title = "Not found" + DATA.copy.siteTitleSuffix;
   const ch = window.innerWidth >= 768 ? 16 : 8;
   main.innerHTML = `
-    <section class="sub-sec" data-surface="sodium">
+    <section class="sub-sec glass-route" data-surface="ink">
       <div class="grid">
         <div class="col-full">
-          ${svgBitmapText("404", ch, DATA.tokens.ink, { className: "notfound-bitmap", ariaHidden: true, bold: true })}
+          ${svgBitmapText("404", ch, DATA.tokens.sodium, { className: "notfound-bitmap", ariaHidden: true, bold: true })}
           <h1 class="t-h1" tabindex="-1">Nothing at this address.</h1>
           <div style="margin-top:32px;">
             <a class="btn-text t-lead u-anim" href="#/">(Back to the front page)</a>

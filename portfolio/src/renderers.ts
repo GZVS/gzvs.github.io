@@ -262,6 +262,7 @@ export function getWeaveFn(kind: "plus" | "cross" | "tartan" | "basket") {
 // Hero Particle Canvas
 export function initHeroCanvas(
   canvas: HTMLCanvasElement,
+  morphButton: HTMLButtonElement,
   captionEl: HTMLElement,
   getMotionOn: () => boolean,
   registerCleanup: (fn: () => void) => void
@@ -312,7 +313,7 @@ export function initHeroCanvas(
       cells: layout.cells.map(c => ({
         x: c.x + padX,
         y: c.y,
-        color: idx === 0 && c.glyph === "Z" ? azureBlue : DATA.tokens.ink
+        color: idx === 0 && c.glyph === "Z" ? azureBlue : DATA.tokens.sodium
       }))
     };
   }
@@ -389,8 +390,7 @@ export function initHeroCanvas(
     const cellW = cssW / t.totalCols;
     const cellH = Math.min(cssH / t.totalRows, cellW / 1.2);
     const oy = Math.max(0, (cssH - cellH * t.totalRows) / 2);
-    ctx!.fillStyle = DATA.tokens.sodium;
-    ctx!.fillRect(0, 0, cssW, cssH);
+    ctx!.clearRect(0, 0, cssW, cssH);
     for (const c of t.cells) {
       ctx!.fillStyle = c.color;
       const x0 = Math.round(c.x * cellW * dpr) / dpr;
@@ -421,8 +421,7 @@ export function initHeroCanvas(
     const repelRadius = cellW * 3;
     const maxDisp = 1.5;
 
-    ctx!.fillStyle = DATA.tokens.sodium;
-    ctx!.fillRect(0, 0, cssW, cssH);
+    ctx!.clearRect(0, 0, cssW, cssH);
 
     const buckets = new Map<string, Particle[]>();
     let allSettled = pointerX < -5000;
@@ -549,7 +548,7 @@ export function initHeroCanvas(
     drawStatic();
   }
 
-  canvas.addEventListener("click", () => {
+  morphButton.addEventListener("click", () => {
     cycleIdx = (cycleIdx + 1) % DATA.copy.heroCycle.length;
     if (!getMotionOn()) {
       drawStatic(cycleIdx);
@@ -974,7 +973,7 @@ export function initTrackPanels(
       return `
         <div class="track-fig">
           <button type="button" class="track-panel-btn" data-track="${esc(t.id)}" style="--track-band:${t.band}" aria-label="${esc(aria)}">
-            <svg class="track-panel-svg" viewBox="0 0 80 72" shape-rendering="crispEdges" aria-hidden="true"></svg>
+            <svg class="track-panel-svg" viewBox="0 0 80 72" preserveAspectRatio="xMidYMid slice" shape-rendering="crispEdges" aria-hidden="true"></svg>
             <div class="track-card-body">
               <div>
                 <p class="track-card-title">${esc(t.label)}</p>

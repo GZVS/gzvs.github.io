@@ -63,14 +63,8 @@ const CACHE_TTL_MS = 15 * 60 * 1000; // 15 minutes to stay well under GitHub's 6
 const MAX_WEEKS = 26;
 const MAX_REPOS_TO_SCAN = 9;
 
-// 5-step RASTER intensity ramp on `ink` (#0A0A0A) surface
-const LEVEL_FILLS = [
-  "#161616",          // 0 commits (outlined dark cell)
-  DATA.tokens.green,  // 1 (low)
-  DATA.tokens.blue,   // 2 (medium)
-  DATA.tokens.lavender, // 3 (high)
-  DATA.tokens.sodium  // 4 (peak)
-];
+const LEVEL_FILLS = ["#1c344b", "#235777", "#297eaa", "#50b4d7", "#bde9fa"];
+const EMPTY_CELL_EDGE = "#426482";
 
 const MONTH_NAMES = [
   "Jan", "Feb", "Mar", "Apr", "May", "Jun",
@@ -410,12 +404,12 @@ function renderLoadingSkeleton(weeksCount: number): string {
     for (let d = 0; d < 7; d++) {
       const x = leftPad + w * step;
       const y = topPad + d * step;
-      rects += `<rect x="${x}" y="${y}" width="${cell}" height="${cell}" fill="#141414" stroke="#242424" stroke-width="1"/>`;
+      rects += `<rect x="${x}" y="${y}" width="${cell}" height="${cell}" rx="2" fill="${LEVEL_FILLS[0]}" stroke="${EMPTY_CELL_EDGE}" stroke-width="1"/>`;
     }
   }
 
   return `
-    <div class="gh-status-line t-micro">(Fetching recent commits via GitHub REST API...)</div>
+    <div class="gh-status-line t-micro">Fetching recent commits from GitHub…</div>
     <div class="gh-stats-row">
       <div class="gh-stat-box"><span class="t-micro gh-stat-label">Commits</span><span class="t-lead tnum t-paper">—</span></div>
       <div class="gh-stat-box"><span class="t-micro gh-stat-label">Active days</span><span class="t-lead tnum t-paper">—</span></div>
@@ -423,7 +417,7 @@ function renderLoadingSkeleton(weeksCount: number): string {
       <div class="gh-stat-box"><span class="t-micro gh-stat-label">Best streak</span><span class="t-lead tnum t-paper">—</span></div>
     </div>
     <div class="gh-scroll-wrap">
-      <svg class="gh-heatmap-svg" viewBox="0 0 ${vbW} ${vbH}" shape-rendering="crispEdges" aria-hidden="true">${rects}</svg>
+      <svg class="gh-heatmap-svg" viewBox="0 0 ${vbW} ${vbH}" aria-hidden="true">${rects}</svg>
     </div>
   `;
 }
@@ -462,7 +456,7 @@ export function initGithubHeatmap(container: HTMLElement, opts: GithubHeatmapOpt
     if (isDisposed) return;
     container.innerHTML = `
       <div class="gh-error-box">
-        <p class="t-micro">(GitHub REST API unavailable)</p>
+        <p class="t-micro">GitHub activity is unavailable</p>
         <p class="t-body t-paper" style="margin-top:8px;">${esc(message)}</p>
         <div class="gh-error-actions">
           <button type="button" class="btn-primary btn-sm t-micro" id="gh-retry-btn"><span>Retry API fetch</span></button>
@@ -557,7 +551,7 @@ export function initGithubHeatmap(container: HTMLElement, opts: GithubHeatmapOpt
         const stroke = isSelected
           ? DATA.tokens.paper
           : level === 0
-            ? "#2E2E2E"
+            ? EMPTY_CELL_EDGE
             : DATA.tokens.ink;
         const strokeW = isSelected ? 2 : 1;
 
@@ -580,7 +574,7 @@ export function initGithubHeatmap(container: HTMLElement, opts: GithubHeatmapOpt
 
         const initialOpacity = animateEntrance && opts.getMotionOn() ? "0" : "1";
 
-        cellRects += `<rect class="gh-cell" data-fidx="${flatIdx}" data-week="${w}" data-day="${d}" data-date="${day.dateKey}" data-count="${day.count}" data-level="${level}" data-tip="${esc(tipLabel)}" x="${x}" y="${y}" width="${cell}" height="${cell}" fill="${fill}" stroke="${stroke}" stroke-width="${strokeW}" style="opacity:${initialOpacity};" tabindex="-1" role="gridcell" aria-label="${esc(tipLabel)}"/>`;
+        cellRects += `<rect class="gh-cell" data-fidx="${flatIdx}" data-week="${w}" data-day="${d}" data-date="${day.dateKey}" data-count="${day.count}" data-level="${level}" data-tip="${esc(tipLabel)}" x="${x}" y="${y}" width="${cell}" height="${cell}" rx="2" fill="${fill}" stroke="${stroke}" stroke-width="${strokeW}" style="opacity:${initialOpacity};" tabindex="-1" role="gridcell" aria-label="${esc(tipLabel)}"/>`;
       }
     }
 
@@ -599,7 +593,7 @@ export function initGithubHeatmap(container: HTMLElement, opts: GithubHeatmapOpt
 
     const legendSwatches = LEVEL_FILLS.map(
       (col, idx) =>
-        `<span class="gh-legend-swatch" style="background:${col};${idx === 0 ? "border-color:#444;" : ""}" aria-hidden="true"></span>`
+        `<span class="gh-legend-swatch" style="background:${col};${idx === 0 ? "border-color:" + EMPTY_CELL_EDGE : ""}" aria-hidden="true"></span>`
     ).join("");
 
     container.innerHTML = `
@@ -620,8 +614,7 @@ export function initGithubHeatmap(container: HTMLElement, opts: GithubHeatmapOpt
           </div>
         </div>
         <div class="gh-controls-right t-micro">
-          <button type="button" class="btn-text u-anim" id="gh-refresh-btn">(Refresh API)</button>
-          <a class="btn-text u-anim" href="${esc(DATA.meta.github)}" target="_blank" rel="noopener noreferrer">(github.com/${esc(username)} ↗)</a>
+          <button type="button" class="btn-text u-anim" id="gh-refresh-btn">Refresh data</button>
         </div>
       </div>
 
@@ -650,7 +643,7 @@ export function initGithubHeatmap(container: HTMLElement, opts: GithubHeatmapOpt
             class="gh-heatmap-svg"
             id="gh-heatmap-svg"
             viewBox="0 0 ${vbW} ${vbH}"
-            shape-rendering="crispEdges"
+
             role="grid"
             tabindex="0"
             aria-label="GitHub commit frequency heatmap for ${esc(username)} across ${weeksCount} weeks: ${cal.totalCommits} commits across ${cal.activeDays} active days. Use arrow keys to inspect individual days."
@@ -757,7 +750,7 @@ export function initGithubHeatmap(container: HTMLElement, opts: GithubHeatmapOpt
         rect.setAttribute("stroke", DATA.tokens.paper);
         rect.setAttribute("stroke-width", "2");
       } else {
-        rect.setAttribute("stroke", lvl === 0 ? "#2E2E2E" : DATA.tokens.ink);
+        rect.setAttribute("stroke", lvl === 0 ? EMPTY_CELL_EDGE : DATA.tokens.ink);
         rect.setAttribute("stroke-width", "1");
       }
     };
