@@ -12,10 +12,10 @@ const screenshots: Partial<Record<string, { src: string; width: number; height: 
     alt: "GitLoom Review Workspace with repository history, branch comparisons and release notes"
   },
   neurotalos: {
-    src: "/assets/neurotalos-overview.webp",
+    src: "/assets/neurotalos-time-machine.webp",
     width: 1440,
-    height: 1010,
-    alt: "NeuroTalos Overview with the assessment dashboard and recent activity panels"
+    height: 900,
+    alt: "NeuroTalos Iris Time Machine showing a before-and-after comparison of saved assessments"
   }
 };
 

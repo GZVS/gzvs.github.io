@@ -160,7 +160,8 @@
 }
 
 .midnight-project-preview > img[data-preview="neurotalos"] {
-  object-position: center top;
+  object-fit: contain;
+  background: #211e3a;
 }
 
 .midnight-project-emblem {
