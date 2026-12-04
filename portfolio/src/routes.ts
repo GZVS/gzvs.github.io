@@ -12,7 +12,7 @@ import {
 
 export interface AppState {
   motionOn: boolean;
-  projectsFilter: { platform: "all" | "macos" | "chrome" | "windows"; track: string };
+  projectsFilter: { platform: "all" | ProjectItem["platformGroup"]; track: string };
   stackFilter: {
     query: string;
     domains: string[];
@@ -91,9 +91,9 @@ export function renderProjects(main: HTMLElement, h: RouteHelpers) {
           <p class="t-body" style="margin-top:16px;">Hover any emblem to swap its raster palette, or open a project to inspect the full architecture, highlights and store links.</p>
           <div style="margin-top:24px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;">
             <div class="seg-group" role="group" aria-label="Filter projects by platform" id="proj-plat-group">
-              ${(["all", "macos", "chrome", "windows"] as const)
+              ${(["all", "macos", "chrome", "windows", "web"] as const)
                 .map(p => {
-                  const labels: Record<string, string> = { all: "All", macos: "macOS", chrome: "Chrome", windows: "Windows" };
+                  const labels = { all: "All", macos: "macOS", chrome: "Chrome", windows: "Windows", web: "Local web" };
                   return `<button type="button" class="chip-toggle t-small" data-plat="${p}" aria-pressed="${state.projectsFilter.platform === p ? "true" : "false"}">(${labels[p]})</button>`;
                 })
                 .join("")}

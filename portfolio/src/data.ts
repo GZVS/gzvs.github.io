@@ -23,7 +23,7 @@ export interface ProjectItem {
   id: string;
   name: string;
   platform: string;
-  platformGroup: "macos" | "chrome" | "windows";
+  platformGroup: "macos" | "chrome" | "windows" | "web";
   status: string;
   track: TrackId;
   summary: string;
@@ -240,7 +240,7 @@ export const DATA = {
       chipBg: "#A98BF7",
       chipFg: "#162D3F",
       weaveType: "tartan",
-      desc: "Independent native macOS, Windows desktop and Chrome security & media applications.",
+      desc: "Native macOS and Windows apps, Chrome extensions, and a local AI workspace.",
       targetRoute: "#/projects"
     }
   ] as TrackItem[],
@@ -283,6 +283,27 @@ export const DATA = {
       links: [
         { label: "View on GitHub", href: "https://github.com/GZVS/GitLoom", external: true },
         { label: "Screenshots", href: "https://github.com/GZVS/GitLoom#screenshots", external: true }
+      ]
+    },
+    {
+      id: "cloudless",
+      name: "Cloudless",
+      platform: "Local web app",
+      platformGroup: "web",
+      status: "Available on GitHub",
+      track: "ai",
+      summary: "On-device browser workspace for Microsoft’s Phi-4 text models.",
+      description: "Cloudless is a browser workspace for chatting with Microsoft’s Phi-4 family. FastAPI serves the interface, Ollama runs the models locally, and SQLite stores conversations on the device. Once dependencies and model files are installed, chat works offline.",
+      highlights: [
+        "Run Phi-4 and Phi-4 reasoning models locally through Ollama",
+        "Find, download, and switch between models from the model library",
+        "Keep conversation history in a local SQLite database",
+        "Run on macOS, Windows, or Linux"
+      ],
+      monogram: "CL",
+      pal: ["#8BB8FA", "#5C63E7", "#161B30", "#FFFFFF"],
+      links: [
+        { label: "View on GitHub", href: "https://github.com/GZVS/Cloudless", external: true }
       ]
     },
     {
@@ -592,7 +613,7 @@ export const DATA = {
     aboutP2: "Beyond enterprise systems, I build focused native applications for macOS, Windows and Chrome — from Git history inspection and LLM security testing to ad-blocking, real-time audio visualizers, and original music as Georgie ZaXX.",
     tracksLead: "Four practice pillars. Select one to inspect every technology or shipped build.",
     studiesLead: "Two university degrees, two intensive bootcamps, and four Microsoft & developer certifications.",
-    projectsLead: "Five software builds across macOS, Windows and Chrome — inspect any project in full.",
+    projectsLead: "Explore native desktop apps, browser extensions, and local AI tools.",
     posterLeftHead: ["GZVS", "GEORGIOS", "ZACHARIDIS", "Enterprise ERP,", "Cloud & AI"],
     posterRightHead: [
       "Senior Solutions Engineer · Greece",

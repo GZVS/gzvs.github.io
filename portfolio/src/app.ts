@@ -259,7 +259,7 @@ function renderHome(main: HTMLElement) {
         <header class="glass-heading">
           <div>
             <h2 id="projects-home-title">Projects</h2>
-            <p>Native apps and browser extensions for macOS, Windows, and Chrome.</p>
+            <p>Native apps, browser extensions, and local AI tools.</p>
           </div>
           <a class="glass-link" href="#/projects">Browse projects <span aria-hidden="true">→</span></a>
         </header>

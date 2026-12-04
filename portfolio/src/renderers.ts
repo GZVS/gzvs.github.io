@@ -1233,7 +1233,7 @@ export function initPosterWall(
   });
 }
 
-// L8 Interactive Dossier Matrix Grid (44 real items: 31 technologies + 5 projects + 8 credentials)
+// Interactive engineering matrix for technologies, projects, and credentials
 export function buildDossierMatrix(
   container: HTMLElement,
   opts: {
@@ -1283,10 +1283,9 @@ export function buildDossierMatrix(
     });
   });
 
-  const total = cellsMeta.length; // 44
-  const isMobile = window.innerWidth < 768;
-  const cols = isMobile ? 11 : 22;
-  const rows = Math.ceil(total / cols);
+  const total = cellsMeta.length;
+  const rows = window.innerWidth < 768 ? 4 : 2;
+  const cols = Math.ceil(total / rows);
   const gap = window.innerWidth >= 1024 ? 3 : 2;
   const cell = 16;
   const step = cell + gap;
@@ -1304,7 +1303,7 @@ export function buildDossierMatrix(
 
   container.innerHTML = `
     <figure class="capacity-fig">
-      <div class="capacity-svg-wrap" tabindex="0" role="img" aria-label="Engineering matrix: ${total} cells covering 31 technologies, 5 projects, and 8 studies and certifications. Use arrow keys or hover to inspect, press Enter to open.">
+      <div class="capacity-svg-wrap" tabindex="0" role="img" aria-label="Engineering matrix: ${total} cells covering ${DATA.skills.length} technologies, ${DATA.projects.length} projects, and ${DATA.credentials.length} credentials. Use arrow keys or hover to inspect, press Enter to open.">
         <svg class="capacity-svg" viewBox="0 0 ${vbW} ${vbH}" shape-rendering="crispEdges" aria-hidden="true">${rects}<rect id="cap-focus-ring" x="0" y="0" width="${cell}" height="${cell}" fill="none" stroke="${DATA.tokens.paper}" stroke-width="2" visibility="hidden"/></svg>
       </div>
       <figcaption class="t-micro" style="margin-top:8px;">(Fig. 1 — ${total} cells: one per technology, software project, degree and certification. Hover or press any cell.)</figcaption>
@@ -1312,7 +1311,7 @@ export function buildDossierMatrix(
         <li class="legend-item"><span class="legend-swatch" style="background:${DATA.tokens.blue}"></span>ERP &amp; Cloud, 10</li>
         <li class="legend-item"><span class="legend-swatch" style="background:${DATA.tokens.green}"></span>Languages &amp; Data, 13</li>
         <li class="legend-item"><span class="legend-swatch" style="background:${DATA.tokens.gold}"></span>AI &amp; Tooling, 8</li>
-        <li class="legend-item"><span class="legend-swatch" style="background:${DATA.tokens.lavender}"></span>Shipped Projects, 5</li>
+        <li class="legend-item"><span class="legend-swatch" style="background:${DATA.tokens.lavender}"></span>Projects, ${DATA.projects.length}</li>
         <li class="legend-item"><span class="legend-swatch" style="background:${DATA.tokens.ink}"></span>Studies &amp; Certs, 8</li>
       </ul>
     </figure>

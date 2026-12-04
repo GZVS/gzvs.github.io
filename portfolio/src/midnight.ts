@@ -11,6 +11,12 @@ const screenshots: Partial<Record<string, { src: string; width: number; height: 
     height: 582,
     alt: "GitLoom Review Workspace with repository history, branch comparisons and release notes"
   },
+  cloudless: {
+    src: "/assets/cloudless-workspace.jpg",
+    width: 1280,
+    height: 720,
+    alt: "Cloudless running Phi-4 locally, with the conversation and model library visible"
+  },
   neurotalos: {
     src: "/assets/neurotalos-time-machine.webp",
     width: 1440,

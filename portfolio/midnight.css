@@ -164,6 +164,11 @@
   background: #211e3a;
 }
 
+.midnight-project-preview > img[data-preview="cloudless"] {
+  object-fit: contain;
+  background: #171d2d;
+}
+
 .midnight-project-emblem {
   display: grid;
   justify-items: center;
