@@ -1,8 +1,11 @@
 import { DATA, type ProjectItem } from "./data";
-import { esc, svgBitmapText } from "./renderers";
+import { esc } from "./renderers";
 
-const defaultProject = DATA.projects.find(project => project.id === "gitloom") ?? DATA.projects[0];
-const projects = [defaultProject, ...DATA.projects.filter(project => project !== defaultProject)];
+const featuredIds = ["minimmr", "gitloom", "cloudless"];
+const projects = [
+  ...featuredIds.flatMap(id => DATA.projects.filter(project => project.id === id)),
+  ...DATA.projects.filter(project => !featuredIds.includes(project.id))
+];
 
 const screenshots: Partial<Record<string, { src: string; width: number; height: number; alt: string }>> = {
   gitloom: {
@@ -26,29 +29,28 @@ const screenshots: Partial<Record<string, { src: string; width: number; height: 
 };
 
 function projectCard(project: ProjectItem) {
-  const repository = project.id === "gitloom" ? project.links[0]?.href : undefined;
+  const titleId = `showcase-${esc(project.id)}-title`;
   const screenshot = project.screenshot ?? screenshots[project.id];
   const preview = screenshot
-    ? `<img data-preview="${esc(project.id)}" src="${esc(screenshot.src)}" width="${screenshot.width}" height="${screenshot.height}" alt="${esc(screenshot.alt)}">`
-    : `<div class="midnight-project-emblem">
+    ? `<img loading="lazy" decoding="async" src="${esc(screenshot.src)}" width="${screenshot.width}" height="${screenshot.height}" alt="${esc(screenshot.alt)}">`
+    : `<div class="midnight-project-emblem" aria-hidden="true">
         ${project.iconSrc
-          ? `<img src="${esc(project.iconSrc)}" alt="" width="68" height="68">`
-          : `<span aria-hidden="true">${esc(project.monogram ?? project.name.slice(0, 2))}</span>`}
-        <p>${esc(project.highlights[0])}</p>
+          ? `<img loading="lazy" src="${esc(project.iconSrc)}" alt="" width="68" height="68">`
+          : `<span>${esc(project.monogram ?? project.name.slice(0, 2))}</span>`}
       </div>`;
   return `
-    <p class="midnight-project-tag">${esc(project.platform.replace(" Desktop", ""))} · ${esc(project.status)}</p>
-    <h2 id="midnight-project-title">${esc(project.name)}</h2>
-    <p class="midnight-project-summary">${esc(project.id === "gitloom"
-      ? "Inspect commits, compare branches and export reports in a native, offline Git workspace."
-      : project.summary)}</p>
-    <div class="midnight-project-preview">${preview}</div>
-    <a class="midnight-project-link" href="${esc(repository ?? `#/projects/${project.id}`)}"${repository ? ' target="_blank" rel="noopener noreferrer"' : ""}>View ${esc(project.name)} <span aria-hidden="true">${repository ? "↗" : "→"}</span></a>
+    <article class="midnight-project${featuredIds.includes(project.id) ? " showcase-card-featured" : ""}" aria-labelledby="${titleId}">
+      <div class="midnight-project-preview">${preview}</div>
+      <p class="midnight-project-tag">${esc(project.platform)} · ${esc(project.status)}</p>
+      <h3 id="${titleId}">${esc(project.name)}</h3>
+      <p class="midnight-project-summary">${esc(project.summary)}</p>
+      <a class="midnight-project-link" href="#/projects/${esc(project.id)}">View ${esc(project.name)} <span aria-hidden="true">→</span></a>
+    </article>
   `;
 }
 
 export function renderMidnightShowcase() {
-  const { brand, email, fullName, github, role } = DATA.meta;
+  const { email, fullName, role } = DATA.meta;
   return `
     <section class="midnight-showcase" data-surface="ink" aria-label="Profile and featured projects">
       <div class="midnight-layout">
@@ -80,34 +82,19 @@ export function renderMidnightShowcase() {
           </div>
         </section>
 
-        <aside class="midnight-sidebar" aria-label="Projects">
-          <div class="midnight-brand" role="img" aria-label="${esc(brand)}">${svgBitmapText(brand, 5, "currentColor", { fluid: true, ariaHidden: true, bold: true })}</div>
-          <div class="midnight-picker" role="group" aria-label="Select a project">
-            ${projects.map(project => `<button type="button" data-midnight-project="${project.id}" aria-controls="midnight-project" aria-pressed="${project === defaultProject}">${esc(project.name)}</button>`).join("")}
+        <section class="project-showcase" id="projects-home" aria-labelledby="projects-home-title">
+          <header class="glass-heading">
+            <div>
+              <h2 id="projects-home-title">Project showcase</h2>
+              <p>Desktop apps, browser extensions, and local AI tools.</p>
+            </div>
+            <a class="glass-link" href="#/projects">Browse and filter projects <span aria-hidden="true">→</span></a>
+          </header>
+          <div class="showcase-grid">
+            ${projects.map(projectCard).join("")}
           </div>
-          <a class="midnight-github" href="${esc(github)}" target="_blank" rel="noopener noreferrer">GitHub profile <span aria-hidden="true">↗</span></a>
-        </aside>
-
-        <article class="midnight-project" id="midnight-project" aria-labelledby="midnight-project-title" aria-live="polite">
-          ${projectCard(defaultProject)}
-        </article>
+        </section>
       </div>
     </section>
   `;
-}
-
-export function bindMidnightShowcase(main: HTMLElement) {
-  const card = main.querySelector<HTMLElement>("#midnight-project")!;
-  const buttons = main.querySelectorAll<HTMLButtonElement>("[data-midnight-project]");
-
-  for (const button of buttons) {
-    button.addEventListener("click", () => {
-      if (button.getAttribute("aria-pressed") === "true") return;
-      const project = projects.find(item => item.id === button.dataset.midnightProject);
-      if (!project) return;
-
-      for (const option of buttons) option.setAttribute("aria-pressed", String(option === button));
-      card.innerHTML = projectCard(project);
-    });
-  }
 }

@@ -1,5 +1,5 @@
 import { DATA } from "./data";
-import { bindMidnightShowcase, renderMidnightShowcase } from "./midnight";
+import { renderMidnightShowcase } from "./midnight";
 import { initGithubHeatmap } from "./githubHeatmap";
 import {
   buildDossierMatrix,
@@ -255,17 +255,6 @@ function renderHome(main: HTMLElement) {
         </figure>
       </section>
 
-      <section class="glass-panel" id="projects-home" aria-labelledby="projects-home-title">
-        <header class="glass-heading">
-          <div>
-            <h2 id="projects-home-title">Projects</h2>
-            <p>Native apps, browser extensions, and local AI tools.</p>
-          </div>
-          <a class="glass-link" href="#/projects">Browse projects <span aria-hidden="true">→</span></a>
-        </header>
-        <div class="projects-preview-grid" id="projects-preview-grid"></div>
-      </section>
-
       <section class="glass-panel" id="pillars" aria-labelledby="stack-home-title">
         <header class="glass-heading">
           <div>
@@ -359,8 +348,6 @@ function renderHome(main: HTMLElement) {
     </div>
   `;
 
-  bindMidnightShowcase(main);
-
   // L1 Hero Particle Canvas
   initHeroCanvas(
     document.getElementById("hero-canvas") as HTMLCanvasElement,
@@ -420,9 +407,6 @@ function renderHome(main: HTMLElement) {
 
   // L5 Studies 3-Column Section
   initStudiesHomeSection();
-
-  // L6 Selected Projects Preview
-  initProjectsPreview();
 
   // L6.5 GitHub Contributions Activity Heatmap
   initGithubHeatmap(document.getElementById("github-heatmap-wrap")!, {
@@ -486,42 +470,6 @@ function initStudiesHomeSection() {
       </ul>
     </article>
   `).join("");
-}
-
-function initProjectsPreview() {
-  const grid = document.getElementById("projects-preview-grid")!;
-  grid.innerHTML = DATA.projects
-    .map(
-      p => `
-      <figure class="project-card glass-tile">
-        <a class="project-card-link" href="#/projects/${esc(p.id)}">
-          <canvas class="portrait-canvas" data-pid="${esc(p.id)}" aria-hidden="true"></canvas>
-          <figcaption class="project-card-figcap">
-            <p class="glass-kicker">${esc(p.platform)}</p>
-            <h3 class="t-lead project-card-name">${esc(p.name)}</h3>
-            <p class="project-card-meta">${esc(p.summary)}</p>
-          </figcaption>
-        </a>
-      </figure>
-    `
-    )
-    .join("");
-
-  DATA.projects.forEach(p => {
-    const canvas = grid.querySelector<HTMLCanvasElement>(`canvas[data-pid="${p.id}"]`);
-    if (canvas) {
-      initRasterMediaCanvas(canvas, {
-        id: p.id,
-        imgSrc: p.iconSrc,
-        project: p,
-        pal: p.pal,
-        initialResolution: 32,
-        initialQuantized: !p.iconSrc,
-        getMotionOn: () => state.motionOn,
-        registerCleanup: fn => state.routeCleanup.push(fn)
-      });
-    }
-  });
 }
 
 // Chrome (Header, Mobile Menu, Footer)
