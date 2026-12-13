@@ -14,8 +14,6 @@ import {
   TRAIL_COLORS
 } from "./renderers";
 import {
-  defaultCardGrid,
-  renderCardMaker,
   renderInterests,
   renderNotFound,
   renderProjectDetail,
@@ -47,7 +45,6 @@ function storageSet(key: string, val: unknown) {
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 let motionEnabled = storageGet("gzvs.motion", true);
 
-const savedCard = storageGet<{ grid?: string; name?: string }>("gzvs.card", {});
 const state: AppState = {
   motionOn: motionEnabled && !reducedMotion.matches,
   projectsFilter: { platform: "all", track: "" },
@@ -61,19 +58,8 @@ const state: AppState = {
   },
   studiesFilter: { kind: "all", view: "cards" },
   selectedInterest: "mac-dev",
-  card: {
-    grid:
-      typeof savedCard.grid === "string" && savedCard.grid.length === 256
-        ? savedCard.grid
-        : defaultCardGrid(),
-    name: typeof savedCard.name === "string" ? savedCard.name : "Georgios Zacharidis"
-  },
   routeCleanup: []
 };
-
-function saveCard() {
-  storageSet("gzvs.card", state.card);
-}
 
 function copyText(text: string, btn: HTMLElement, defaultLabel: string) {
   const span = btn.querySelector("span") || btn;
@@ -332,9 +318,8 @@ function renderHome(main: HTMLElement) {
         <header class="glass-heading">
           <div>
             <h2 id="playground-title">Playground</h2>
-            <p>Explore the portfolio as a pixel grid, recolour a weave, or make your own card.</p>
+            <p>Explore the portfolio as a pixel grid or recolour an interactive weave.</p>
           </div>
-          <a class="glass-link" href="#/card">Make a pixel card <span aria-hidden="true">→</span></a>
         </header>
         <details id="matrix">
           <summary>Engineering matrix</summary>
@@ -632,7 +617,7 @@ function initChrome() {
 
 // Hash Router
 interface ParsedRoute {
-  view: "home" | "projects" | "project" | "stack" | "studies" | "interests" | "card" | "404";
+  view: "home" | "projects" | "project" | "stack" | "studies" | "interests" | "404";
   param?: string;
   queryDomain?: string | null;
   key: string;
@@ -659,7 +644,10 @@ function parseRoute(hash: string): ParsedRoute {
   if (parts[0] === "stack" && parts.length === 1) return { view: "stack", queryDomain, key: "stack:" + (queryDomain || "") };
   if (parts[0] === "studies" && parts.length === 1) return { view: "studies", key: "studies" };
   if (parts[0] === "interests" && parts.length === 1) return { view: "interests", key: "interests" };
-  if (parts[0] === "card" && parts.length === 1) return { view: "card", key: "card" };
+  if (parts[0] === "card" && parts.length === 1) {
+    window.history.replaceState(window.history.state, "", "#projects-home");
+    return { view: "home", key: "home:projects-home", anchor: "projects-home" };
+  }
   return { view: "404", key: "404" };
 }
 
@@ -669,8 +657,7 @@ function updateActiveNav(route: ParsedRoute) {
     project: "#projects-home",
     stack: "#pillars",
     studies: "#studies-home",
-    interests: "#interests-home",
-    card: "#/card"
+    interests: "#interests-home"
   };
   const target = route.anchor ? "#" + route.anchor : mapHref[route.view];
   document.querySelectorAll("#header-nav a, #menu-nav a").forEach(a => {
@@ -680,7 +667,7 @@ function updateActiveNav(route: ParsedRoute) {
 }
 
 let currentRoute: ParsedRoute | undefined;
-const routeHelpers: RouteHelpers = { state, saveCard, copyText };
+const routeHelpers: RouteHelpers = { state, copyText };
 
 function mountRoute(route: ParsedRoute, initial = false) {
   const main = document.getElementById("main")!;
@@ -697,7 +684,6 @@ function mountRoute(route: ParsedRoute, initial = false) {
     else if (route.view === "stack") renderStack(main, route.queryDomain || null, routeHelpers);
     else if (route.view === "studies") renderStudies(main, routeHelpers);
     else if (route.view === "interests") renderInterests(main, routeHelpers);
-    else if (route.view === "card") renderCardMaker(main, routeHelpers);
     else renderNotFound(main);
   }
 

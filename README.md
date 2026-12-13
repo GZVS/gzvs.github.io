@@ -4,7 +4,7 @@ Portfolio for Georgios Zacharidis, Senior Solutions Engineer.
 
 [View the portfolio](https://gzvs.github.io/)
 
-The homepage includes the interactive portrait, filterable projects and technology stack, studies, interests, and a pixel business card maker. The GitHub activity view uses public API data and has a retry state for rate limits. The card and motion preferences are stored locally in the visitor's browser.
+The homepage includes the interactive portrait, filterable projects and technology stack, studies, interests, and an interactive playground. The GitHub activity view uses public API data and has a retry state for rate limits. The motion preference is stored locally in the visitor's browser.
 
 ## Build and preview
 

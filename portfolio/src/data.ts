@@ -102,8 +102,7 @@ export const DATA = {
     { label: "Stack", href: "#pillars" },
     { label: "Studies", href: "#studies-home" },
     { label: "Interests", href: "#interests-home" },
-    { label: "GitHub activity", href: "#github-activity" },
-    { label: "Pixel card", href: "#/card" }
+    { label: "GitHub activity", href: "#github-activity" }
   ],
   glyphs: {
     "0": [".#####.", "#.....#", "#....##", "#...#.#", "#..#..#", "#.#...#", "##....#", "#.....#", ".#####."],
