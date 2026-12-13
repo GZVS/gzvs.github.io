@@ -313,11 +313,10 @@ export const DATA = {
       platformGroup: "chrome",
       status: "Published",
       track: "apps",
-      summary: "High-accuracy ad, tracker, scam, adult and gambling blocker for Chrome.",
-      description: "Chrome extension that blocks ads, trackers, scam pages, adult content, and gambling sites—achieving up to a 100% ad-blocking success rate in benchmark tests.",
+      summary: "Ad, tracker, scam, adult and gambling blocker for Chrome.",
+      description: "Chrome extension that blocks ads, trackers, scam pages, adult content, and gambling sites.",
       highlights: [
         "Blocks ads, trackers, scam pages, adult content and gambling domains",
-        "Achieves up to a 100% ad-blocking success rate in benchmark tests",
         "Published directly on the Chrome Web Store with transparent privacy documentation"
       ],
       iconSrc: "/spartan-shield/icon.png",
@@ -548,7 +547,7 @@ export const DATA = {
       label: "Security-Oriented Applications",
       shortLabel: "Security",
       category: "Safety & Privacy",
-      description: "Engineering practical defense tools — from 100%-benchmark ad and scam blocking in Spartan Shield to authorized LLM red-teaming and baseline comparison in NeuroTalos.",
+      description: "Engineering practical defense tools — from ad and scam blocking in Spartan Shield to authorized LLM red-teaming and baseline comparison in NeuroTalos.",
       highlights: [
         "Authorized LLM security evaluation, JSON schema validation & redacted exports",
         "Browser-level tracker, scam, adult and gambling site protection"

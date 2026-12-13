@@ -50,8 +50,36 @@ function projectCard(project: ProjectItem) {
 export function renderMidnightShowcase() {
   const { brand, email, fullName, github, role } = DATA.meta;
   return `
-    <section class="midnight-showcase" data-surface="ink" aria-label="Projects and profile">
+    <section class="midnight-showcase" data-surface="ink" aria-label="Profile and featured projects">
       <div class="midnight-layout">
+        <section class="midnight-profile" aria-labelledby="midnight-profile-name">
+          <div class="midnight-profile-copy">
+            <p class="midnight-profile-role">${esc(role)}</p>
+            <h1 id="midnight-profile-name">${esc(fullName)}</h1>
+            <p class="midnight-profile-specialty">I build solutions for Dynamics 365 F&amp;O, develop data pipelines in Azure Synapse, and build tools around AI agents.</p>
+            <div class="midnight-profile-actions">
+              <a class="midnight-project-link" href="#projects-home">Explore my projects <span aria-hidden="true">↓</span></a>
+              <a class="midnight-contact" href="mailto:${esc(email)}">Get in touch</a>
+            </div>
+          </div>
+          <div class="midnight-profile-media">
+            <figure class="midnight-portrait">
+              <canvas class="portrait-canvas" id="home-portrait-canvas" role="img" aria-label="Portrait of Georgios Zacharidis with the GZVS logo and motto VS stands for Virtutem Sequere"></canvas>
+            </figure>
+            <details class="midnight-effects">
+              <summary>Portrait effects</summary>
+              <div class="scrubber-wrap">
+                <div class="scrubber-head">
+                  <label class="t-micro" for="home-res-scrubber">Pixel resolution</label>
+                  <output class="t-micro tnum" id="home-res-output" for="home-res-scrubber">Original</output>
+                </div>
+                <input class="scrubber-input" type="range" id="home-res-scrubber" min="0" max="3" step="1" value="3">
+                <button type="button" class="chip-toggle t-micro" id="home-quant-btn" aria-pressed="false">4-colour raster</button>
+              </div>
+            </details>
+          </div>
+        </section>
+
         <aside class="midnight-sidebar" aria-label="Projects">
           <div class="midnight-brand" role="img" aria-label="${esc(brand)}">${svgBitmapText(brand, 5, "currentColor", { fluid: true, ariaHidden: true, bold: true })}</div>
           <div class="midnight-picker" role="group" aria-label="Select a project">
@@ -63,29 +91,6 @@ export function renderMidnightShowcase() {
         <article class="midnight-project" id="midnight-project" aria-labelledby="midnight-project-title" aria-live="polite">
           ${projectCard(defaultProject)}
         </article>
-
-        <aside class="midnight-profile" aria-labelledby="midnight-profile-name">
-          <figure class="midnight-portrait">
-            <canvas class="portrait-canvas" id="home-portrait-canvas" role="img" aria-label="Portrait of Georgios Zacharidis with the GZVS logo and motto VS stands for Virtutem Sequere"></canvas>
-          </figure>
-          <div class="midnight-profile-copy">
-            <h1 id="midnight-profile-name">${esc(fullName)}</h1>
-            <p>${esc(role)}</p>
-            <p class="midnight-profile-specialty">Dynamics 365 F&amp;O, Azure, C# and AI agents</p>
-            <a class="midnight-contact" href="mailto:${esc(email)}">Get in touch</a>
-          </div>
-          <details class="midnight-effects">
-            <summary>Portrait effects</summary>
-            <div class="scrubber-wrap">
-              <div class="scrubber-head">
-                <label class="t-micro" for="home-res-scrubber">Pixel resolution</label>
-                <output class="t-micro tnum" id="home-res-output" for="home-res-scrubber">Original</output>
-              </div>
-              <input class="scrubber-input" type="range" id="home-res-scrubber" min="0" max="3" step="1" value="3">
-              <button type="button" class="chip-toggle t-micro" id="home-quant-btn" aria-pressed="false">4-colour raster</button>
-            </div>
-          </details>
-        </aside>
       </div>
     </section>
   `;
