@@ -27,7 +27,7 @@ const screenshots: Partial<Record<string, { src: string; width: number; height: 
 
 function projectCard(project: ProjectItem) {
   const repository = project.id === "gitloom" ? project.links[0]?.href : undefined;
-  const screenshot = screenshots[project.id];
+  const screenshot = project.screenshot ?? screenshots[project.id];
   const preview = screenshot
     ? `<img data-preview="${esc(project.id)}" src="${esc(screenshot.src)}" width="${screenshot.width}" height="${screenshot.height}" alt="${esc(screenshot.alt)}">`
     : `<div class="midnight-project-emblem">

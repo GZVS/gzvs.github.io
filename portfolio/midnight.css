@@ -1070,3 +1070,21 @@ body[data-surface="ink"] {
     text-align: center;
   }
 }
+
+
+.project-detail-screenshot {
+  margin: 24px 0 0;
+}
+
+.project-detail-screenshot img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--glass-edge);
+  border-radius: 12px;
+}
+
+.project-detail-screenshot figcaption {
+  margin-top: 8px;
+  color: var(--midnight-muted);
+}

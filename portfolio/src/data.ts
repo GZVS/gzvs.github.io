@@ -30,6 +30,7 @@ export interface ProjectItem {
   description: string;
   highlights: string[];
   iconSrc?: string;
+  screenshot?: { src: string; width: number; height: number; alt: string; caption: string };
   monogram?: string;
   pal: [string, string, string, string];
   links: ProjectLink[];
@@ -262,6 +263,31 @@ export const DATA = {
       ],
       monogram: "NT",
       pal: ["#F5B700", "#162D3F", "#2370E8", "#FFFFFF"],
+      links: []
+    },
+    {
+      id: "minimmr",
+      name: "MiniMMR",
+      platform: "macOS Desktop",
+      platformGroup: "macos",
+      status: "In development",
+      track: "ai",
+      summary: "Local-first developer tool for finding relevant code and seeing how it fits together.",
+      description: "MiniMMR helps developers find the right part of a codebase without starting from scratch every time. Its local engine, mmrDNA, indexes selected projects without changing their source files. The desktop app lets you search for excerpts verified against current files and explore how files and symbols are connected.",
+      highlights: [
+        "Indexes selected projects on your Mac without modifying source files",
+        "Finds code excerpts and shows their source file and line numbers",
+        "Maps relationships between files and symbols in an interactive Memory Graph"
+      ],
+      screenshot: {
+        src: "/assets/minimmr-memory-graph.webp",
+        width: 1440,
+        height: 900,
+        alt: "MiniMMR Memory Graph showing relationships between files and symbols in a demo project",
+        caption: "MiniMMR Memory Graph on macOS, showing a demo project."
+      },
+      monogram: "MM",
+      pal: ["#469CFF", "#9E79FF", "#111B2E", "#FFFFFF"],
       links: []
     },
     {

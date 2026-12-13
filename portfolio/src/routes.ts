@@ -214,6 +214,10 @@ export function renderProjectDetail(main: HTMLElement, id: string, h: RouteHelpe
           <h1 class="t-h1" tabindex="-1" style="margin-top:8px;">${esc(proj.name)}</h1>
           <p class="t-lead" style="margin-top:16px;">${esc(proj.platform)} · ${esc(proj.status)}</p>
           <p class="t-body" style="margin-top:24px;">${esc(proj.description)}</p>
+          ${proj.screenshot ? `<figure class="project-detail-screenshot">
+            <img src="${esc(proj.screenshot.src)}" width="${proj.screenshot.width}" height="${proj.screenshot.height}" alt="${esc(proj.screenshot.alt)}">
+            <figcaption class="t-micro">${esc(proj.screenshot.caption)}</figcaption>
+          </figure>` : ""}
 
           <h2 class="t-micro" style="margin-top:40px;">(Key capabilities)</h2>
           <ul class="access-list t-body">
