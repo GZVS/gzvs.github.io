@@ -89,7 +89,7 @@ export const DATA = {
   meta: {
     brand: "GZVS",
     fullName: "Georgios Zacharidis",
-    role: "Senior Solutions Engineer",
+    role: "Solutions Engineer",
     subtitle: "Enterprise ERP, Cloud & AI Solutions",
     motto: "VS stands for Virtutem Sequere",
     location: "Greece",
@@ -631,6 +631,18 @@ export const DATA = {
       org: "Microsoft",
       credentialId: "2D59EC53681DB4A6",
       track: "erp"
+    },
+    {
+      id: "power-platform-fund",
+      kind: "cert",
+      kindLabel: "Certification",
+      column: "c3",
+      date: "Dec 2026",
+      yearSort: 202612,
+      title: "Microsoft Certified: Power Platform Fundamentals",
+      org: "Microsoft",
+      credentialId: "B0CF6428630512C8",
+      track: "erp"
     }
   ] as CredentialItem[],
   interests: [
@@ -698,7 +710,7 @@ export const DATA = {
   ] as InterestItem[],
   copy: {
     siteTitleSuffix: " — GZVS",
-    homeTitle: "GZVS — Georgios Zacharidis, Senior Solutions Engineer",
+    homeTitle: "GZVS — Georgios Zacharidis, Solutions Engineer",
     heroCycle: [
       { desktop: "GZVS", mobile: ["GZ", "VS"], caption: "(Identity · Press to morph)" },
       { desktop: "D365", mobile: ["D3", "65"], caption: "(Dynamics 365 F&O & Cloud)" },
@@ -711,15 +723,15 @@ export const DATA = {
       { left: "C#, .NET, SQL,", right: "Copilot Agents and MCP" },
       { left: "plus native software for macOS,", right: "Windows and Chrome" }
     ],
-    aboutLead: "Senior Solutions Engineer bridging enterprise ERP architecture with AI agents and local-first software.",
+    aboutLead: "Solutions Engineer bridging enterprise ERP architecture with AI agents and local-first software.",
     aboutP1: "Working daily across Dynamics 365 F&O, X++, OData, Azure, Synapse, C#, SQL, Copilot & Copilot Agents, Azure AI Services, MCP, Visual Studio, and Visual Studio Code.",
     aboutP2: "Beyond enterprise systems, I build focused native applications for macOS, Windows and Chrome — from Git history inspection and LLM security testing to ad-blocking, real-time audio visualizers, and original music as Georgie ZaXX.",
     tracksLead: "Four practice pillars. Select one to inspect every technology or software project.",
-    studiesLead: "Two university degrees, two intensive bootcamps, and four Microsoft & developer certifications.",
+    studiesLead: "Two university degrees, two intensive bootcamps, and five Microsoft & developer certifications.",
     projectsLead: "Explore ERP systems, agent workflows, desktop apps, browser extensions and local AI tools.",
     posterLeftHead: ["GZVS", "GEORGIOS", "ZACHARIDIS", "Enterprise ERP,", "Cloud & AI"],
     posterRightHead: [
-      "Senior Solutions Engineer · Greece",
+      "Solutions Engineer · Greece",
       "VS stands for Virtutem Sequere",
       "Dynamics 365 F&O, Azure, Synapse, C#, SQL",
       "Copilot Agents, MCP, Native Apps",

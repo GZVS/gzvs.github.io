@@ -1,6 +1,6 @@
 # GZVS — Georgios Zacharidis
 
-Portfolio for Georgios Zacharidis, Senior Solutions Engineer.
+Portfolio for Georgios Zacharidis, Solutions Engineer.
 
 [View the portfolio](https://gzvs.github.io/)
 

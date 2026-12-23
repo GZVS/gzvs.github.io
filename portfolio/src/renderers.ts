@@ -1074,7 +1074,7 @@ export function initPosterWall(
   const CHIPS_LEFT = {
     tl: [
       { text: "GZVS · GEORGIOS ZACHARIDIS", indent: 0 },
-      { text: "Senior Solutions Engineer", indent: 1 },
+      { text: "Solutions Engineer", indent: 1 },
       { text: "Enterprise ERP, Cloud & AI", indent: 0 },
       { text: "Based in Greece", indent: 2 }
     ],
@@ -1088,7 +1088,7 @@ export function initPosterWall(
       { text: "MOTTO · VIRTUTEM SEQUERE", indent: 1 },
       { text: "MSc MIS · University of Macedonia", indent: 0 },
       { text: "BS IT · TEI Kavalas", indent: 2 },
-      { text: "Microsoft Certified Azure & D365", indent: 1 }
+      { text: "Azure · D365 · Power Platform", indent: 1 }
     ]
   };
 
