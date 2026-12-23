@@ -333,14 +333,25 @@ function renderHome(main: HTMLElement) {
     </div>
   `;
 
+  function whenNear(id: string, start: () => void) {
+    if (!("IntersectionObserver" in window)) return start();
+    const observer = new IntersectionObserver(entries => {
+      if (!entries.some(entry => entry.isIntersecting)) return;
+      observer.disconnect();
+      start();
+    }, { rootMargin: "400px" });
+    observer.observe(document.getElementById(id)!);
+    state.routeCleanup.push(() => observer.disconnect());
+  }
+
   // L1 Hero Particle Canvas
-  initHeroCanvas(
+  whenNear("hero-canvas", () => initHeroCanvas(
     document.getElementById("hero-canvas") as HTMLCanvasElement,
     document.getElementById("hero-morph") as HTMLButtonElement,
     document.getElementById("hero-cycle-caption")!,
     () => state.motionOn,
     fn => state.routeCleanup.push(fn)
-  );
+  ));
 
   // L2 Interactive Portrait Canvas
   const portraitResSteps = [16, 32, 64, 0];
@@ -394,20 +405,20 @@ function renderHome(main: HTMLElement) {
   initStudiesHomeSection();
 
   // L6.5 GitHub Contributions Activity Heatmap
-  initGithubHeatmap(document.getElementById("github-heatmap-wrap")!, {
+  whenNear("github-heatmap-wrap", () => initGithubHeatmap(document.getElementById("github-heatmap-wrap")!, {
     username: "gzvs",
     getMotionOn: () => state.motionOn,
     showTip,
     hideTip,
     registerCleanup: fn => state.routeCleanup.push(fn)
-  });
+  }));
 
   // L7 Poster Wall
-  initPosterWall(
+  whenNear("poster-wall", () => initPosterWall(
     document.getElementById("poster-wall")!,
     () => state.motionOn,
     fn => state.routeCleanup.push(fn)
-  );
+  ));
 
   // L8 Dossier Matrix Grid
   buildDossierMatrix(document.getElementById("home-matrix-wrap")!, {
@@ -625,7 +636,7 @@ interface ParsedRoute {
 }
 
 function parseRoute(hash: string): ParsedRoute {
-  const clean = (hash || "#/").replace(/^#/, "");
+  const clean = (hash && hash !== "#main" ? hash : location.pathname).replace(/^#/, "");
   const [pathPart, queryPart] = clean.split("?");
   const params = new URLSearchParams(queryPart || "");
   const queryDomain = params.get("domain");
@@ -688,6 +699,10 @@ function mountRoute(route: ParsedRoute, initial = false) {
   }
 
   updateActiveNav(route);
+  if (location.pathname.startsWith("/projects/")) {
+    document.querySelectorAll<HTMLAnchorElement>('a[href^="#"]:not([href="#main"])')
+      .forEach(link => link.href = "/" + link.hash);
+  }
   const anchor = route.anchor ? document.getElementById(route.anchor) : null;
   if (anchor) {
     if (anchor instanceof HTMLDetailsElement) anchor.open = true;

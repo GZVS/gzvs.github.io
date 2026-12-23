@@ -53,7 +53,7 @@ export function renderProjects(main: HTMLElement, h: RouteHelpers) {
             <div class="seg-group" role="group" aria-label="Filter projects by platform" id="proj-plat-group">
               ${(["all", "macos", "chrome", "windows", "web"] as const)
                 .map(p => {
-                  const labels = { all: "All", macos: "macOS", chrome: "Chrome", windows: "Windows", web: "Local web" };
+                  const labels = { all: "All", macos: "macOS", chrome: "Chrome", windows: "Windows", web: "Web & API" };
                   return `<button type="button" class="chip-toggle t-small" data-plat="${p}" aria-pressed="${state.projectsFilter.platform === p ? "true" : "false"}">(${labels[p]})</button>`;
                 })
                 .join("")}
@@ -77,15 +77,15 @@ export function renderProjects(main: HTMLElement, h: RouteHelpers) {
       ${list
         .map(p => {
           return `<figure class="project-card" data-pid="${esc(p.id)}">
-            <a class="project-card-link" href="#/projects/${esc(p.id)}">
+            <a class="project-card-link" href="/projects/${esc(p.id)}/">
               <canvas class="portrait-canvas" data-pid="${esc(p.id)}" role="img" aria-label="Raster emblem for ${esc(p.name)}"></canvas>
             </a>
             <figcaption class="project-card-figcap">
               <p class="t-micro">${esc(p.platform)} · ${esc(p.status)}</p>
-              <h2 class="t-lead project-card-name"><a class="u-anim" href="#/projects/${esc(p.id)}">${esc(p.name)}</a></h2>
+              <h2 class="t-lead project-card-name"><a class="u-anim" href="/projects/${esc(p.id)}/">${esc(p.name)}</a></h2>
               <p class="t-small project-card-desc">${esc(p.description)}</p>
               <div class="project-card-actions">
-                <a class="btn-text t-micro u-anim" href="#/projects/${esc(p.id)}">(Inspect)</a>
+                <a class="btn-text t-micro u-anim" href="/projects/${esc(p.id)}/">(Inspect)</a>
                 ${p.links
                   .map(
                     l =>
@@ -174,10 +174,14 @@ export function renderProjectDetail(main: HTMLElement, id: string, h: RouteHelpe
           <h1 class="t-h1" tabindex="-1" style="margin-top:8px;">${esc(proj.name)}</h1>
           <p class="t-lead" style="margin-top:16px;">${esc(proj.platform)} · ${esc(proj.status)}</p>
           <p class="t-body" style="margin-top:24px;">${esc(proj.description)}</p>
-          ${proj.screenshot ? `<figure class="project-detail-screenshot">
-            <img src="${esc(proj.screenshot.src)}" width="${proj.screenshot.width}" height="${proj.screenshot.height}" alt="${esc(proj.screenshot.alt)}">
-            <figcaption class="t-micro">${esc(proj.screenshot.caption)}</figcaption>
-          </figure>` : ""}
+          ${proj.decision ? `<h2 class="t-micro" style="margin-top:24px;">Design decision</h2>
+            <p class="t-body">${esc(proj.decision)}</p>` : ""}
+          ${[proj.screenshot, proj.secondScreenshot].map(shot => shot ? `<figure class="project-detail-screenshot">
+            <a href="${esc(shot.src)}" aria-label="Full-size screenshot of ${esc(shot.alt)}">
+              <img loading="lazy" src="${esc(shot.src)}" width="${shot.width}" height="${shot.height}" alt="${esc(shot.alt)}">
+            </a>
+            <figcaption class="t-micro">${esc(shot.caption)} · Open full size</figcaption>
+          </figure>` : "").join("")}
 
           <h2 class="t-micro" style="margin-top:40px;">(Key capabilities)</h2>
           <ul class="access-list t-body">
@@ -194,13 +198,13 @@ export function renderProjectDetail(main: HTMLElement, id: string, h: RouteHelpe
                         : `<a class="btn-text t-small u-anim" href="${esc(l.href)}" target="_blank" rel="noopener noreferrer">(${esc(l.label)} ↗)</a>`
                     )
                     .join("")
-                : `<span class="t-small fw-600">Status: ${esc(proj.status)} — local-first macOS build</span>`
+                : `<a class="btn-text t-small u-anim" href="mailto:${esc(DATA.meta.email)}?subject=${encodeURIComponent(proj.name)}">Ask about ${esc(proj.name)} ↗</a>`
             }
           </div>
 
           <div class="speaker-prev-next">
-            <a class="btn-text t-small u-anim" href="#/projects/${esc(prevP.id)}">(Previous: ${esc(prevP.name)})</a>
-            <a class="btn-text t-small u-anim" href="#/projects/${esc(nextP.id)}">(Next: ${esc(nextP.name)})</a>
+            <a class="btn-text t-small u-anim" href="/projects/${esc(prevP.id)}/">(Previous: ${esc(prevP.name)})</a>
+            <a class="btn-text t-small u-anim" href="/projects/${esc(nextP.id)}/">(Next: ${esc(nextP.name)})</a>
           </div>
         </div>
       </div>
