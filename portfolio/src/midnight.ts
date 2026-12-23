@@ -28,38 +28,65 @@ function projectCard(project: ProjectItem) {
   `;
 }
 
+function desktopProjects() {
+  const links = [
+    ["ergon", "Sales orders and stock checks"],
+    ["agentdna", "Visual builder for rule-based agents"],
+    ["gitloom", "Git review workspace for macOS"],
+  ];
+  return links.map(([id, caption]) => {
+    const project = DATA.projects.find(item => item.id === id);
+    if (!project?.screenshot) return "";
+    return `<a href="/projects/${id}/">
+      <div class="desktop-shot"><img src="${esc(project.screenshot.src)}" alt=""></div>
+      <strong>${esc(project.name)} <svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M3 19 18 4M4 4h14v14"/></svg></strong>
+      ${esc(caption)}
+    </a>`;
+  }).join("");
+}
+
 export function renderMidnightShowcase() {
   const { email, fullName, role } = DATA.meta;
   return `
     <section class="midnight-showcase" data-surface="ink" aria-label="Profile and featured projects">
       <div class="midnight-layout">
-        <section class="midnight-profile" aria-labelledby="midnight-profile-name">
-          <div class="midnight-profile-copy">
-            <p class="midnight-profile-role">${esc(role)}</p>
-            <h1 id="midnight-profile-name">${esc(fullName)}</h1>
-            <p class="midnight-profile-specialty">I connect Dynamics 365 Finance &amp; Operations with Azure data pipelines and build tools that make agent decisions easier to inspect.</p>
-            <div class="midnight-profile-actions">
-              <a class="midnight-project-link" href="#projects-home">Explore my projects <span aria-hidden="true">↓</span></a>
-              <a class="midnight-contact" href="mailto:${esc(email)}">Get in touch</a>
-            </div>
-          </div>
-          <div class="midnight-profile-media">
-            <figure class="midnight-portrait">
-              <canvas class="portrait-canvas" id="home-portrait-canvas" role="img" aria-label="Portrait of Georgios Zacharidis with the GZVS logo and motto VS stands for Virtutem Sequere"></canvas>
-            </figure>
-            <details class="midnight-effects">
-              <summary>Portrait effects</summary>
-              <div class="scrubber-wrap">
-                <div class="scrubber-head">
-                  <label class="t-micro" for="home-res-scrubber">Pixel resolution</label>
-                  <output class="t-micro tnum" id="home-res-output" for="home-res-scrubber">Original</output>
-                </div>
-                <input class="scrubber-input" type="range" id="home-res-scrubber" min="0" max="3" step="1" value="3">
-                <button type="button" class="chip-toggle t-micro" id="home-quant-btn" aria-pressed="false">4-colour raster</button>
+        <div class="desktop">
+          <section class="bio-window" aria-labelledby="midnight-profile-name">
+            <div class="titlebar">About Me</div>
+            <div class="bio-body">
+              <div class="bio-media">
+                <figure class="bio-photo">
+                  <canvas class="portrait-canvas" id="home-portrait-canvas" role="img" aria-label="Portrait of Georgios Zacharidis with the GZVS logo and motto VS stands for Virtutem Sequere"></canvas>
+                </figure>
+                <details class="midnight-effects">
+                  <summary>Portrait effects</summary>
+                  <div class="scrubber-wrap">
+                    <div class="scrubber-head">
+                      <label class="t-micro" for="home-res-scrubber">Pixel resolution</label>
+                      <output class="t-micro tnum" id="home-res-output" for="home-res-scrubber">Original</output>
+                    </div>
+                    <input class="scrubber-input" type="range" id="home-res-scrubber" min="0" max="3" step="1" value="3">
+                    <button type="button" class="chip-toggle t-micro" id="home-quant-btn" aria-pressed="false">4-colour raster</button>
+                  </div>
+    </details>
               </div>
-            </details>
-          </div>
-        </section>
+              <div>
+                <h1 id="midnight-profile-name">Hello, I'm ${esc(fullName)}.</h1>
+                <p class="bio-role">${esc(role)}</p>
+                <p>I connect Dynamics 365 Finance &amp; Operations with Azure data pipelines and build tools that make agent decisions easier to inspect.</p>
+              </div>
+            </div>
+          </section>
+          <nav class="shortcuts" aria-label="Desktop shortcuts">
+            <a href="#/stack"><svg viewBox="0 0 100 80"><path d="M5 8H40L49 17H94V73H5Z" fill="#ffb951" stroke="#111020" stroke-width="3"/><path d="M6 27H94V73H6Z" fill="#ffe47a" stroke="#111020" stroke-width="3"/><path d="M40 40v9m18-9v9M37 54q12 13 24 0" fill="none" stroke="#111020" stroke-width="4"/></svg><span>My Stack</span></a>
+            <a href="mailto:${esc(email)}"><svg viewBox="0 0 100 70"><g fill="#fff9eb" stroke="#141121" stroke-width="3"><path d="M5 5H95V65H5Z"/><path d="M5 65L50 30L95 65Z" fill="#ffa8ba"/><path d="M5 5L50 43L95 5Z"/></g></svg><span>Contact Me</span></a>
+          </nav>
+          <section class="work-window" aria-labelledby="selected-title">
+            <h2 class="titlebar" id="selected-title">Selected Projects</h2>
+            <div class="desktop-projects">${desktopProjects()}</div>
+          </section>
+          <a class="explore" href="#projects-home">Explore my projects ↓</a>
+        </div>
 
         <section class="project-showcase" id="experience" aria-labelledby="experience-title">
           <header class="glass-heading">
