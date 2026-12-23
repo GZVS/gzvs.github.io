@@ -230,3 +230,25 @@ body[data-surface="ink"] {
   background: #ffe6d2;
   color: var(--studio-ink);
 }
+
+@media (min-width: 901px) {
+  .experience-grid .midnight-project { grid-column: span 6; }
+}
+
+.showcase-grid .midnight-project-tag {
+  align-self: flex-start;
+  width: fit-content;
+  padding: 4px 9px;
+  background: var(--studio-peach);
+  border-radius: 8px;
+}
+
+.project-detail-screenshot a { display: block; cursor: zoom-in; }
+
+@media (max-width: 767px) {
+  .glass-route .col-1-5:has(#detail-proj-canvas) {
+    order: 1;
+    max-width: 16rem;
+    margin-inline: auto;
+  }
+}

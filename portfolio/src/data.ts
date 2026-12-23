@@ -31,6 +31,8 @@ export interface ProjectItem {
   highlights: string[];
   iconSrc?: string;
   screenshot?: { src: string; width: number; height: number; alt: string; caption: string };
+  secondScreenshot?: ProjectItem["screenshot"];
+  decision?: string;
   monogram?: string;
   pal: [string, string, string, string];
   links: ProjectLink[];
@@ -98,11 +100,12 @@ export const DATA = {
     portraitSrc: "/assets/georgios-portfolio-portrait.jpg"
   },
   nav: [
+    { label: "Experience", href: "#experience" },
     { label: "Projects", href: "#projects-home" },
     { label: "Stack", href: "#pillars" },
     { label: "Studies", href: "#studies-home" },
     { label: "Interests", href: "#interests-home" },
-    { label: "GitHub activity", href: "#github-activity" }
+    { label: "GitHub", href: "#github-activity" }
   ],
   glyphs: {
     "0": [".#####.", "#.....#", "#....##", "#...#.#", "#..#..#", "#.#...#", "##....#", "#.....#", ".#####."],
@@ -233,20 +236,80 @@ export const DATA = {
     },
     {
       id: "apps",
-      label: "Shipped Apps",
+      label: "Software Projects",
       band: "#A98BF7",
       colA: "#A98BF7",
       colB: "#2370E8",
       chipBg: "#A98BF7",
       chipFg: "#162D3F",
       weaveType: "tartan",
-      desc: "Native macOS and Windows apps, Chrome extensions, and a local AI workspace.",
+      desc: "Native macOS and Windows apps, Chrome extensions, ERP and local AI tools.",
       targetRoute: "#/projects"
     }
   ] as TrackItem[],
   projects: [
     {
+      id: "ergon",
+      name: "Ergon ERP",
+      platform: "Web · Java & Spring Boot",
+      platformGroup: "web",
+      status: "In development",
+      track: "erp",
+      summary: "Check a sales order against warehouse stock and see what it would cost to fill the gap.",
+      description: "Ergon is an educational ERP built with Java 21, Spring Boot and PostgreSQL. In this example, a customer orders 500 filters. The warehouse has 320, so the buyer needs another 180. At €35 each, the €6,300 purchase requires approval.",
+      decision: "Checking stock leaves inventory untouched. The movement ledger records receipts, issues and transfers so balances can be reconciled later.",
+      highlights: [
+        "Maintain a product catalogue and track quantities by warehouse",
+        "Record inventory movements through a REST API",
+        "Review shortages, estimated costs and approval requirements in the development interface"
+      ],
+      screenshot: {
+        src: "/assets/ergon-order.webp", width: 1440, height: 940,
+        alt: "Ergon sales order showing a shortage of 180 filters and a €6,300 replenishment estimate",
+        caption: "Development build with sample data and simulated API responses."
+      },
+      monogram: "ER",
+      pal: ["#98CBFA", "#2766EF", "#101A30", "#FFFFFF"],
+      links: []
+    },
+    {
+      id: "agentdna",
+      name: "AgentDNA",
+      platform: "Local web app",
+      platformGroup: "web",
+      status: "In development",
+      track: "ai",
+      summary: "Build a rule-based agent visually, test a request and see exactly why it took each step.",
+      description: "AgentDNA lets you assemble a workflow from capabilities such as inventory checks, pricing and approvals. In the sales example, a 5.30% discount exceeds the 5% limit. The agent pauses for a manager before drafting the quote.",
+      decision: "Explicit rules make decisions reproducible. Change the limit to 6% and replay the same request to see why it now produces a €6,250 quote.",
+      highlights: [
+        "Arrange capabilities and configure business rules locally",
+        "Replay sample requests and inspect the execution trace",
+        "Export the workflow as Python"
+      ],
+      screenshot: {
+        src: "/assets/builder-light.webp", width: 1440, height: 900,
+        alt: "AgentDNA builder with a six-step sales agent and a capability library",
+        caption: "Building a sales agent in AgentDNA v0.1.5."
+      },
+      secondScreenshot: {
+        src: "/assets/test-result-light.webp", width: 1440, height: 900,
+        alt: "Test trace showing that a 5.30% discount requires manager approval",
+        caption: "The test stops at manager approval. No quote is drafted."
+      },
+      monogram: "AD",
+      pal: ["#96CAFF", "#2253EA", "#172240", "#FFFFFF"],
+      links: []
+    },
+    {
       id: "neurotalos",
+      screenshot: {
+        src: "/assets/neurotalos-time-machine.webp",
+        width: 1440,
+        height: 900,
+        alt: "NeuroTalos Iris Time Machine showing a before-and-after comparison of saved assessments",
+        caption: "Comparing saved assessments in Iris Time Machine."
+      },
       name: "NeuroTalos",
       platform: "macOS Desktop",
       platformGroup: "macos",
@@ -291,6 +354,14 @@ export const DATA = {
     },
     {
       id: "gitloom",
+      screenshot: {
+        src: "/assets/gitloom-review-workspace.webp",
+        width: 920,
+        height: 582,
+        alt: "GitLoom Review Workspace with repository history, branch comparisons and release notes",
+        caption: "Comparing branches in GitLoom."
+      },
+      decision: "Read-only access keeps reviews separate from changes to the working tree.",
       name: "GitLoom",
       platform: "macOS Desktop",
       platformGroup: "macos",
@@ -312,6 +383,14 @@ export const DATA = {
     },
     {
       id: "cloudless",
+      screenshot: {
+        src: "/assets/cloudless-workspace.jpg",
+        width: 1280,
+        height: 720,
+        alt: "Cloudless running Phi-4 locally, with the conversation and model library visible",
+        caption: "A local Phi-4 conversation and model library."
+      },
+      decision: "Ollama runs inference and SQLite stores the chat history, keeping both on the same machine.",
       name: "Cloudless",
       platform: "Local web app",
       platformGroup: "web",
@@ -635,9 +714,9 @@ export const DATA = {
     aboutLead: "Senior Solutions Engineer bridging enterprise ERP architecture with AI agents and local-first software.",
     aboutP1: "Working daily across Dynamics 365 F&O, X++, OData, Azure, Synapse, C#, SQL, Copilot & Copilot Agents, Azure AI Services, MCP, Visual Studio, and Visual Studio Code.",
     aboutP2: "Beyond enterprise systems, I build focused native applications for macOS, Windows and Chrome — from Git history inspection and LLM security testing to ad-blocking, real-time audio visualizers, and original music as Georgie ZaXX.",
-    tracksLead: "Four practice pillars. Select one to inspect every technology or shipped build.",
+    tracksLead: "Four practice pillars. Select one to inspect every technology or software project.",
     studiesLead: "Two university degrees, two intensive bootcamps, and four Microsoft & developer certifications.",
-    projectsLead: "Explore native desktop apps, browser extensions, and local AI tools.",
+    projectsLead: "Explore ERP systems, agent workflows, desktop apps, browser extensions and local AI tools.",
     posterLeftHead: ["GZVS", "GEORGIOS", "ZACHARIDIS", "Enterprise ERP,", "Cloud & AI"],
     posterRightHead: [
       "Senior Solutions Engineer · Greece",
